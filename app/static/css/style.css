@@ -176,118 +176,205 @@ hr { border: none; border-top: 1px solid var(--line); margin: 2rem 0; }
 
 .btn-block { width: 100%; }
 
-/* --- Audio Recorder Styles -------------------------------------------- */
+/* --- Animations - Work Process ------------------------------------------- */
 
-.audio-recorder {
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 2rem;
+/* Entrance animations for sections */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulse-icon {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes step-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Process step animation */
+.process-step {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.process-step.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Staggered entrance for process steps */
+.process-step-delay-1 { transition-delay: 0.1s; }
+.process-step-delay-2 { transition-delay: 0.2s; }
+.process-step-delay-3 { transition-delay: 0.3s; }
+.process-step-delay-4 { transition-delay: 0.4s; }
+
+/* Progress bar animation */
+.progress-animation .progress-bar {
+  animation: step-progress 1s ease forwards;
+}
+
+/* Hover animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Scroll indicator animation */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.scroll-indicator {
+  animation: scroll-bounce 2s ease infinite;
+}
+
+/* Icon float */
+.icon { display: inline-block; }
+
+.icon-phone,
+.icon-whatsapp,
+.icon-mail,
+.icon-map-marker { animation: float 3s ease infinite; }
+
+/* ==========================================================================
+   Workflow process animation styles
+   ========================================================================== */
+
+.workflow-section {
+  overflow: hidden;
+}
+
+.workflow-section .section-head {
+  margin-bottom: 2.5rem;
+}
+
+.workflow-section h2 {
+  position: relative;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.workflow-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 2px;
+  animation: step-progress 1s ease forwards;
+}
+
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.workflow-step {
+  padding: 1.5rem;
   border-radius: var(--radius);
   background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.workflow-step:hover {
+  transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  text-align: center;
 }
 
-.audio-recorder.recording {
-  animation: pulse 1s ease infinite;
+.workflow-step.active {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-.audio-recorder .status {
-  margin: 1rem 0;
-  font-size: 1.1rem;
-  color: var(--navy-900);
-}
+.workflow-step:nth-child(2) { transition-delay: 0.1s; }
+.workflow-step:nth-child(3) { transition-delay: 0.2s; }
+.workflow-step:nth-child(4) { transition-delay: 0.3s; }
 
-.audio-recorder .status.recording {
-  color: var(--red);
-}
-
-.audio-recorder .controls {
-  display: flex;
-  gap: 1rem;
+.workflow-step .step-number {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 1rem;
+  flex-shrink: 0;
 }
 
-.audio-recorder .control-btn {
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.16s ease, transform 0.16s ease;
-}
-
-.audio-recorder .control-btn.start {
+.workflow-step .step-number.primary {
   background: var(--orange);
   color: var(--white);
 }
 
-.audio-recorder .control-btn.start:hover {
-  background: var(--orange-dark);
-}
-
-.audio-recorder .control-btn.stop {
-  background: var(--red-soft);
-  color: var(--red);
-  border: 2px solid var(--red);
-}
-
-.audio-recorder .control-btn.stop:hover {
-  background: var(--red);
-  color: var(--white);
-}
-
-.audio-recorder .control-btn.disabled {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.audio-recorder .status-time {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.audio-recorder .file-info {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  background: var(--sand);
-  border-radius: var(--radius-sm);
-  text-align: left;
-  display: none;
-}
-
-.audio-recorder.file-info.visible {
-  display: block;
-}
-
-.audio-recorder .file-info.filename {
-  font-weight: 600;
+.workflow-step .step-desc h3 {
+  margin-bottom: 0.5rem;
   color: var(--navy-900);
-  margin-bottom: 0.25rem;
 }
 
-.audio-recorder .file-info.duration {
-  font-size: 0.875rem;
+.workflow-step .step-desc p {
   color: var(--muted);
-}
-
-.audio-recorder .download-btn {
-  margin-top: 1rem;
-  padding: 0.5rem 1rem;
-  background: var(--navy-900);
-  color: var(--white);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
   font-size: 0.875rem;
-  display: inline-block;
-  transition: background 0.16s ease;
 }
 
-.audio-recorder.download-btn:hover {
-  background: var(--navy-700);
+/* ==========================================================================
+   About page integration
+   ========================================================================== */
+
+.about-workflow .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 /* ==========================================================================
@@ -337,7 +424,9 @@ a[href^="#"] {
   .section-head { text-align: center; }
   .section-head h2 { margin: 0 auto 1rem; }
   
-  .page-nav { justify-content: center; }
+  .workflow-steps { grid-template-columns: 1fr; }
   
-  .audio-recorder { max-width: 100%; padding: 1rem; }
+  .process-step { margin-bottom: 1rem; }
+  
+  .page-nav { justify-content: center; }
 }

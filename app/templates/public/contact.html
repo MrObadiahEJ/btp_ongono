@@ -1,63 +1,7 @@
 {% extends "base.html" %}
 {% from "partials.html" import icon %}
-{% block title %}Contact — {{ site.company_name }}<!-- === Audio Recorder Section === -->
-<section class="section" id="audio-recorder">
-  <div class="container">
-    <div class="section-head">
-      <h2>Enregistrer un message vocal</h2>
-      <p>Vous pouvez enregistrer un court message pour nous expliquer votre projet. Votre enregistrement nous aidera à mieux comprendre vos besoins.</p>
-    </div>
-    
-    <div class="audio-recorder" id="audioRecorder">
-      <div class="status" id="recorderStatus">Cliquez sur "Démarrer" pour enregistrer</div>
-      
-      <div class="controls">
-        <button class="control-btn start" id="startBtn" disabled>Démarrer</button>
-        <button class="control-btn stop" id="stopBtn" disabled style="display:none">Arrêter</button>
-      </div>
-      
-      <div class="status-time" id="recorderTime">00:00</div>
-      
-      <div class="file-info" id="fileInfo">
-        <div class="filename" id="fileName">Aucun fichier</div>
-        <div class="duration" id="fileDuration">00:00</div>
-      </div>
-      
-      <a class="download-btn" href="#" id="downloadLink" download="message-vocal.cmr" style="display:none">Télécharger l'enregistrement</a>
-    </div>
-  </div>
-</section>
-</section>
-{% endblock %}
-{% block description %}Contactez {{ site.company_name }} par téléphone, WhatsApp, e-mail ou demandez un devis et une visite de chantier.<!-- === Audio Recorder Section === -->
-<section class="section" id="audio-recorder">
-  <div class="container">
-    <div class="section-head">
-      <h2>Enregistrer un message vocal</h2>
-      <p>Vous pouvez enregistrer un court message pour nous expliquer votre projet. Votre enregistrement nous aidera à mieux comprendre vos besoins.</p>
-    </div>
-    
-    <div class="audio-recorder" id="audioRecorder">
-      <div class="status" id="recorderStatus">Cliquez sur "Démarrer" pour enregistrer</div>
-      
-      <div class="controls">
-        <button class="control-btn start" id="startBtn" disabled>Démarrer</button>
-        <button class="control-btn stop" id="stopBtn" disabled style="display:none">Arrêter</button>
-      </div>
-      
-      <div class="status-time" id="recorderTime">00:00</div>
-      
-      <div class="file-info" id="fileInfo">
-        <div class="filename" id="fileName">Aucun fichier</div>
-        <div class="duration" id="fileDuration">00:00</div>
-      </div>
-      
-      <a class="download-btn" href="#" id="downloadLink" download="message-vocal.cmr" style="display:none">Télécharger l'enregistrement</a>
-    </div>
-  </div>
-</section>
-</section>
-{% endblock %}
+{% block title %}Contact — {{ site.company_name }}{% endblock %}
+{% block description %}Contactez {{ site.company_name }} par téléphone, WhatsApp, e-mail ou demandez un devis et une visite de chantier.{% endblock %}
 
 {% block content %}
 <section class="page-hero page-hero-compact">
@@ -130,33 +74,5 @@
       </div>
     </aside>
   </div>
-</section>
-<!-- === Audio Recorder Section === -->
-<section class="section" id="audio-recorder">
-  <div class="container">
-    <div class="section-head">
-      <h2>Enregistrer un message vocal</h2>
-      <p>Vous pouvez enregistrer un court message pour nous expliquer votre projet. Votre enregistrement nous aidera à mieux comprendre vos besoins.</p>
-    </div>
-    
-    <div class="audio-recorder" id="audioRecorder">
-      <div class="status" id="recorderStatus">Cliquez sur "Démarrer" pour enregistrer</div>
-      
-      <div class="controls">
-        <button class="control-btn start" id="startBtn" disabled>Démarrer</button>
-        <button class="control-btn stop" id="stopBtn" disabled style="display:none">Arrêter</button>
-      </div>
-      
-      <div class="status-time" id="recorderTime">00:00</div>
-      
-      <div class="file-info" id="fileInfo">
-        <div class="filename" id="fileName">Aucun fichier</div>
-        <div class="duration" id="fileDuration">00:00</div>
-      </div>
-      
-      <a class="download-btn" href="#" id="downloadLink" download="message-vocal.cmr" style="display:none">Télécharger l'enregistrement</a>
-    </div>
-  </div>
-</section>
 </section>
 {% endblock %}
