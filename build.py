@@ -28,10 +28,45 @@ def render_template_with_context(template_name: str, **context: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Helper: remplace les URLs relatives par des URLs absolues avec le base_url
+# ---------------------------------------------------------------------------
+def fix_static_urls(html: str, base_url: str) -> str:
+    """Ajoute le base_url aux URLs de assets statiques (/static/, /img/, /js/, /css/, etc."""
+    if not base_url or base_url == "/":
+        return html
+    # Remplacer "/static/" par le base_url
+    html = html.replace('"/static/', '"' + base_url + "static/")
+    html = html.replace("'/static/',", "'" + base_url + "static/',")
+    html = html.replace('src="/static/', 'src="' + base_url + 'static/')
+    html = html.replace('href="/static/', 'href="' + base_url + 'static/')
+    # Remplacer les chemins d'images dans img/
+    html = html.replace('"/img/', '"' + base_url + 'img/')
+    html = html.replace("'/img/',", "'" + base_url + "img/',")
+    html = html.replace('src="/img/', 'src="' + base_url + 'img/')
+    html = html.replace('href="/img/', 'href="' + base_url + 'img/')
+    # Remplacer les favicons et icônes
+    html = html.replace('"/static/icons/', '"' + base_url + 'static/icons/')
+    html = html.replace("'/static/icons/',", "'" + base_url + 'static/icons/,')
+    html = html.replace('src="/static/icons/', 'src="' + base_url + 'static/icons/')
+    html = html.replace('href="/static/icons/', 'href="' + base_url + 'static/icons/')
+    # Garder le manifest et le service worker
+    html = html.replace('content="/static/', 'content="' + base_url + 'static/')
+    html = html.replace('href="/manifest.webmanifest', 'href="' + base_url + 'manifest.webmanifest')
+    html = html.replace('href="/js/sw.js', 'href="' + base_url + 'js/sw.js')
+    # Remplacer les occurrences avec re.sub pour plus de flexibilité
+    html = re.sub(r'content="[^"]*static/', 'content="' + base_url + 'static/', html)
+    html = re.sub(r'href="[^"]*manifest\.webmanifest', 'href="' + base_url + 'manifest.webmanifest', html)
+    html = re.sub(r'href="[^"]*js/sw\.js', 'href="' + base_url + 'js/sw.js', html)
+    return html
+
+
+# ---------------------------------------------------------------------------
 # Helper: écrit un fichier en créant les dossiers parents le cas échéant
 # ---------------------------------------------------------------------------
-def write_html(output_path: Path, html: str) -> None:
+def write_html(output_path: Path, html: str, base_url: str = "") -> None:
     """Écrit du HTML en fichier, en créant les dossiers parents si nécessaire."""
+    # Corriger les URLs d'assets statiques
+    html = fix_static_urls(html, base_url)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html, encoding="utf-8")
 
@@ -39,7 +74,7 @@ def write_html(output_path: Path, html: str) -> None:
 # ---------------------------------------------------------------------------
 # Main build function
 # ---------------------------------------------------------------------------
-def build(static_dir: str | Path = Path("docs")) -> None:
+def build(static_dir: str | Path = Path("docs"), base_url: str | None = None) -> None:
     static_path = Path(static_dir)
     static_path.mkdir(parents=True, exist_ok=True)
 
@@ -53,6 +88,13 @@ def build(static_dir: str | Path = Path("docs")) -> None:
         # Charger les paramètres du site
         from app.db import get_settings
         settings = get_settings()
+
+        # URL de base du site (pour les assets statiques)
+        if base_url is None:
+            base_url = app.config.get("SITE_URL") or os.environ.get("BASE_URL") or "https://mrobadiahej.github.io/btp_ongono"
+        # S'assure que l'URL se termine par un slash si ce n'est pas la racine
+        if base_url and base_url != "/" and not base_url.endswith("/"):
+            base_url += "/"
 
         # Requêtes courantes via la fonction query du module db
         services = query("SELECT * FROM services WHERE published = 1 ORDER BY sort_order, id")
@@ -69,6 +111,7 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                 **settings,
                 "site_name": app.config.get("SITE_NAME", "Cameroun BTP Ongono"),
                 "show_demo_banner": app.config.get("SHOW_DEMO_BANNER", True),
+                "site_url": base_url,
             },
             "current_user": None,
             "current_year": datetime.now().year,
@@ -133,13 +176,13 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                 demo_projects=last3_demo,
                 **site_ctx,
             )
-        write_html(static_path / "index.html", html)
+        write_html(static_path / "index.html", html, base_url)
 
         # --- À propos ---
         print("→ Construction de la page À propos...")
         with app.test_request_context():
             html = render_template("public/about.html", **site_ctx)
-        write_html(static_path / "a-propos.html", html)
+        write_html(static_path / "a-propos.html", html, base_url)
 
         # --- Services ---
         print("→ Construction de la page Services...")
@@ -150,7 +193,7 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                 categories=service_categories,
                 **site_ctx,
             )
-        write_html(static_path / "services.html", html)
+        write_html(static_path / "services.html", html, base_url)
 
         # --- Détails de service ---
         for service in services:
@@ -162,7 +205,7 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                     service=service,
                     **site_ctx,
                 )
-            write_html(static_path / f"service-{slug}.html", html)
+            write_html(static_path / f"service-{slug}.html", html, base_url)
 
         # --- Portfolio / réalisations ---
         print("→ Construction de la page Portfolio...")
@@ -173,7 +216,7 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                 categories=project_categories,
                 **site_ctx,
             )
-        write_html(static_path / "realisations.html", html)
+        write_html(static_path / "realisations.html", html, base_url)
 
         # --- Détails de projet ---
         for project in projects:
@@ -185,13 +228,13 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                     project=project,
                     **site_ctx,
                 )
-            write_html(static_path / f"realisation-{slug}.html", html)
+            write_html(static_path / f"realisation-{slug}.html", html, base_url)
 
         # --- Contact ---
         print("→ Construction de la page Contact...")
         with app.test_request_context():
             html = render_template("public/contact.html", **site_ctx)
-        write_html(static_path / "contact.html", html)
+        write_html(static_path / "contact.html", html, base_url)
 
         # --- Devis (page formulaire) ---
         print("→ Construction de la page Devis...")
@@ -201,13 +244,13 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                 services=services,
                 **site_ctx,
             )
-        write_html(static_path / "devis.html", html)
+        write_html(static_path / "devis.html", html, base_url)
 
         # --- Devis / merci ---
         print("→ Construction de la page Devis / merci...")
         with app.test_request_context():
             html = render_template("public/quote_thanks.html", **site_ctx)
-        write_html(static_path / "devis" / "merci.html", html)
+        write_html(static_path / "devis" / "merci.html", html, base_url)
 
         # --- Visite (page formulaire) ---
         print("→ Construction de la page Visite...")
@@ -216,53 +259,52 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                 "public/visit.html",
                 **site_ctx,
             )
-        write_html(static_path / "visite.html", html)
+        write_html(static_path / "visite.html", html, base_url)
 
         # --- Visite / merci ---
         print("→ Construction de la page Visite / merci...")
         with app.test_request_context():
             html = render_template("public/visit_thanks.html", **site_ctx)
-        write_html(static_path / "visite" / "merci.html", html)
+        write_html(static_path / "visite" / "merci.html", html, base_url)
 
         # --- Mentions légales ---
         print("→ Construction de la page Mentions légales...")
         with app.test_request_context():
             html = render_template("public/legal.html", **site_ctx)
-        write_html(static_path / "mentions-legales.html", html)
+        write_html(static_path / "mentions-legales.html", html, base_url)
 
         # --- Confidentialité ---
         print("→ Construction de la page Confidentialité...")
         with app.test_request_context():
             html = render_template("public/privacy.html", **site_ctx)
-        write_html(static_path / "confidentialite.html", html)
+        write_html(static_path / "confidentialite.html", html, base_url)
 
         # --- Sitemap.xml ---
         print("→ Génération du sitemap.xml...")
-        base_url = app.config.get("SITE_URL") or "https://mrobadiahej.github.io/btp_ongono"
-        entries = [
-            {"loc": f"{base_url}/", "priority": "1.0"},
-            {"loc": f"{base_url}/a-propos", "priority": "0.7"},
-            {"loc": f"{base_url}/services", "priority": "0.9"},
-            {"loc": f"{base_url}/realisations", "priority": "0.9"},
-            {"loc": f"{base_url}/contact", "priority": "0.8"},
-            {"loc": f"{base_url}/devis", "priority": "0.8"},
-            {"loc": f"{base_url}/visite", "priority": "0.6"},
-            {"loc": f"{base_url}/mentions-legales", "priority": "0.2"},
-            {"loc": f"{base_url}/confidentialite", "priority": "0.2"},
+        sitemap_entries = [
+            {"loc": f"{base_url}", "priority": "1.0"},
+            {"loc": f"{base_url}a-propos", "priority": "0.7"},
+            {"loc": f"{base_url}services", "priority": "0.9"},
+            {"loc": f"{base_url}realisations", "priority": "0.9"},
+            {"loc": f"{base_url}contact", "priority": "0.8"},
+            {"loc": f"{base_url}devis", "priority": "0.8"},
+            {"loc": f"{base_url}visite", "priority": "0.6"},
+            {"loc": f"{base_url}mentions-legales", "priority": "0.2"},
+            {"loc": f"{base_url}confidentialite", "priority": "0.2"},
         ]
         for service in services:
-            entries.append(
-                {"loc": f"{base_url}/service-{service['slug']}", "priority": "0.8"}
+            sitemap_entries.append(
+                {"loc": f"{base_url}service-{service['slug']}", "priority": "0.8"}
             )
         for project in projects:
-            entries.append(
-                {"loc": f"{base_url}/realisation-{project['slug']}", "priority": "0.6"}
+            sitemap_entries.append(
+                {"loc": f"{base_url}realisation-{project['slug']}", "priority": "0.6"}
             )
         sitemap_xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
         )
-        for entry in entries:
+        for entry in sitemap_entries:
             sitemap_xml += (
                 f"  <url>\n"
                 f"    <loc>{entry['loc']}</loc>\n"
@@ -270,7 +312,7 @@ def build(static_dir: str | Path = Path("docs")) -> None:
                 f"  </url>\n"
             )
         sitemap_xml += "</urlset>"
-        write_html(static_path / "sitemap.xml", sitemap_xml)
+        write_html(static_path / "sitemap.xml", sitemap_xml, base_url="")
 
         # --- robots.txt ---
         print("→ Génération du robots.txt...")
@@ -280,9 +322,9 @@ def build(static_dir: str | Path = Path("docs")) -> None:
             "Disallow: /devis/merci\n"
             "Disallow: /visite/merci\n"
             "Disallow: /media/\n"
-            f"\nSitemap: {base_url}/sitemap.xml\n"
+            f"\nSitemap: {base_url.rstrip('/')}/sitemap.xml\n"
         )
-        write_html(static_path / "robots.txt", robots_content)
+        write_html(static_path / "robots.txt", robots_content, base_url="")
 
         # --- Copie des actifs statiques ---
         print("→ Copie des actifs statiques...")
