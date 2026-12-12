@@ -94,3 +94,126 @@
     });
   }
 })();
+
+// Enregistrement audio client-side
+(function () {
+  "use strict";
+
+  // Vérifier la prise en charge du MediaRecorder
+  if (!window.MediaRecorder) {
+    console.log("MediaRecorder non supporté par ce navigateur");
+    return;
+  }
+
+  var recorder = null;
+  var recordedChunks = [];
+  var startTime = null;
+
+  // Éléments du DOM
+  var recorderElement = document.getElementById("audioRecorder");
+  var startBtn = document.getElementById("startBtn");
+  var stopBtn = document.getElementById("stopBtn");
+  var downloadLink = document.getElementById("downloadLink");
+  var fileNameEl = document.getElementById("fileName");
+  var fileDurationEl = document.getElementById("fileDuration");
+  var recorderStatus = document.getElementById("recorderStatus");
+  var recorderTime = document.getElementById("recorderTime");
+
+  // Demander l'accès au microphone
+  function startRecording() {
+    navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(function (stream) {
+        recordedChunks = [];
+        startTime = Date.now();
+
+        // Créer le MediaRecorder
+        recorder = new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus" });
+
+        recorder.ondataavailable = function (e) {
+          if (e.data && e.data.size > 0) {
+            recordedChunks.push(e.data);
+          }
+        };
+
+        recorder.onstop = function () {
+          stream.getTracks().forEach(function (track) { track.stop(); });
+        };
+
+        // Démarrer l'enregistrement
+        recorder.start();
+        recordedChunks = [];
+
+        // Mise à jour de l'interface
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        recorderStatus.textContent = "Enregistrement en cours...";
+        recorderStatus.classList.add("recording");
+
+        // Mise à jour du minuteur
+        var timerInterval = setInterval(function () {
+          var elapsed = Date.now() - startTime;
+          var minutes = Math.floor(elapsed / 60000);
+          var seconds = Math.floor((elapsed % 60000) / 1000);
+          recorderTime.textContent = (minutes > 0 ? minutes + ":" : "") + (seconds < 10 ? "0" : "") + seconds;
+        }, 1000);
+
+        // Arrêter après 60 secondes maximum
+        setTimeout(function () {
+          recorder.stop();
+          clearInterval(timerInterval);
+        }, 60000);
+      })
+      .catch(function (err) {
+        console.error("Erreur d'accès au microphone :", err);
+        recorderStatus.textContent = "Impossible d'accéder au microphone. Vérifiez les permissions.";
+        recorderStatus.classList.add("error");
+      });
+  }
+
+  // Arrêter l'enregistrement
+  function stopRecording() {
+    if (recorder && recorder.state !== "inactive") {
+      recorder.stop();
+    }
+  }
+
+  // Télécharger l'enregistrement
+  function downloadRecording() {
+    if (recordedChunks.length > 0) {
+      var blob = new Blob(recordedChunks, { type: "audio/webm" });
+      var url = URL.createObjectURL(blob);
+      downloadLink.href = url;
+      downloadLink.style.display = "block";
+      fileNameEl.textContent = "Enregistrement vocal";
+      
+      // Calculer la durée
+      var duration = (Date.now() - startTime) / 1000;
+      var minutes = Math.floor(duration / 60);
+      var seconds = duration % 60;
+      fileDurationEl.textContent = (minutes > 0 ? minutes + " min " : "") + (seconds < 10 ? "0" : "") + seconds + " s";
+      
+      fileNameEl.classList.add("visible");
+      recorderStatus.textContent = "Enregistrement terminé";
+      recorderStatus.classList.remove("recording");
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      stopBtn.style.display = "none";
+      
+      clearInterval(timerInterval);
+    }
+  }
+
+  // Événements
+  startBtn.addEventListener("click", function () {
+    startRecording();
+  });
+
+  stopBtn.addEventListener("click", function () {
+    stopRecording();
+    downloadRecording();
+  });
+
+  downloadLink.addEventListener("click", function () {
+    // Le téléchargement est géré par l'attribut download du lien
+  });
+})();
