@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /devis/merci
+Disallow: /visite/merci
+Disallow: /media/
+
+Sitemap: https://mrobadiahej.github.io/btp_ongono/sitemap.xml
