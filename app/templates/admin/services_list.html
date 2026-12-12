@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Services — Administration{% endblock %}
+{% block page_title %}Services{% endblock %}
+
+{% block content %}
+<div class="admin-toolbar">
+  <div>
+    <p class="admin-hint">{{ services|length }} service(s) — gérez le catalogue public, l'ordre d'affichage et la publication.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin.service_new') }}">{{ icon('plus') }} Nouveau service</a>
+</div>
+
+<section class="admin-panel">
+  {% if services %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr><th>Service</th><th>Catégorie</th><th>Slug</th><th>Ordre</th><th>Publication</th><th class="cell-actions">Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for service in services %}
+        <tr>
+          <td>
+            <div class="table-media">
+              {% if service.image %}<img src="{{ service.image }}" alt="" width="64" height="44">{% endif %}
+              <div><strong>{{ service.title }}</strong><small>{{ service.short_description[:70] }}{% if service.short_description|length > 70 %}…{% endif %}</small></div>
+            </div>
+          </td>
+          <td><span class="tag">{{ service.category }}</span></td>
+          <td><span class="mono">{{ service.slug }}</span></td>
+          <td>{{ service.sort_order }}</td>
+          <td>
+            <span class="badge {{ 'badge-green' if service.published else 'badge-gray' }}">{{ 'Publié' if service.published else 'Masqué' }}</span>
+          </td>
+          <td class="cell-actions">
+            <a class="icon-btn" href="{{ url_for('admin.service_edit', service_id=service.id) }}" title="Modifier">{{ icon('edit') }}</a>
+            <form method="post" action="{{ url_for('admin.service_toggle', service_id=service.id) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="icon-btn" type="submit" title="{{ 'Masquer' if service.published else 'Publier' }}">{{ icon('eye') }}</button>
+            </form>
+            <form method="post" action="{{ url_for('admin.service_delete', service_id=service.id) }}" data-confirm="Supprimer définitivement « {{ service.title }} » ?">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="icon-btn icon-btn-danger" type="submit" title="Supprimer">{{ icon('trash') }}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h2>Aucun service</h2>
+    <p>Créez le premier service du catalogue.</p>
+    <a class="btn btn-primary" href="{{ url_for('admin.service_new') }}">Nouveau service</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

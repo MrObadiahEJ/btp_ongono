@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Contact — {{ site.company_name }}{% endblock %}
+{% block description %}Contactez {{ site.company_name }} par téléphone, WhatsApp, e-mail ou demandez un devis et une visite de chantier.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span><span>Contact</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">Contact</p>
+    <h1>Parlons de votre projet</h1>
+    <p class="lead">Appelez-nous, écrivez sur WhatsApp ou envoyez une demande détaillée. Nous vous répondons dans les meilleurs délais.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-main">
+      <div class="contact-cards">
+        <a class="contact-card" href="tel:{{ site.phone }}">
+          <span class="contact-icon">{{ icon('phone') }}</span>
+          <span><small>Téléphone</small><strong>{{ site.phone_display }}</strong><em>Appel direct</em></span>
+        </a>
+        <a class="contact-card" href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_message|urlencode }}" target="_blank" rel="noopener">
+          <span class="contact-icon contact-icon-wa">{{ icon('whatsapp') }}</span>
+          <span><small>WhatsApp</small><strong>Écrire un message</strong><em>Réponse par message</em></span>
+        </a>
+        <a class="contact-card" href="mailto:{{ site.email }}">
+          <span class="contact-icon">{{ icon('mail') }}</span>
+          <span><small>E-mail</small><strong>{{ site.email }}</strong><em>Demande écrite</em></span>
+        </a>
+        <a class="contact-card" href="{{ site.map_url }}" target="_blank" rel="noopener">
+          <span class="contact-icon">{{ icon('pin') }}</span>
+          <span><small>Adresse</small><strong>{{ site.address }}</strong><em>{{ site.map_label }}</em></span>
+        </a>
+      </div>
+
+      <div class="map-card">
+        <img src="{{ url_for('static', filename='img/map-placeholder.svg') }}" alt="Illustration cartographique de Yaoundé" loading="lazy" width="900" height="380">
+        <div class="map-card-bar">
+          <div>
+            <strong>{{ site.company_name }}</strong>
+            <span>{{ site.address }}</span>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="{{ site.map_url }}" target="_blank" rel="noopener">{{ icon('external') }} Ouvrir la carte</a>
+        </div>
+      </div>
+
+      <div class="hours-card">
+        <span class="contact-icon">{{ icon('clock') }}</span>
+        <div>
+          <h2>Horaires</h2>
+          <p>{{ site.hours }}</p>
+          <p class="muted">Les demandes envoyées en dehors des horaires sont traitées au retour de l'équipe.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="contact-side">
+      <div class="card sidebar-cta">
+        <h2>Que souhaitez-vous faire ?</h2>
+        <p>Choisissez le formulaire adapté à votre besoin. Aucun compte n'est nécessaire.</p>
+        <a class="btn btn-primary btn-block" href="{{ url_for('public.quote') }}">Demander un devis {{ icon('arrow') }}</a>
+        <a class="btn btn-secondary btn-block" href="{{ url_for('public.visit') }}">Demander une visite</a>
+        <hr>
+        <p class="small-note">Une demande de visite est une préférence de date. L'entreprise confirme ou propose un autre créneau manuellement.</p>
+      </div>
+      <div class="card contact-note">
+        <h2>Zones d'intervention</h2>
+        <p>{{ site.intervention_areas }}</p>
+        <p class="muted">Pour un chantier hors zone, envoyez tout de même votre demande : une étude est possible.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

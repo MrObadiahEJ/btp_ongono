@@ -1,0 +1,140 @@
+{% from "partials.html" import logo, icon %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.company_name }} — {{ site.slogan }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.seo_description }}{% endblock %}">
+  <link rel="canonical" href="{{ request.url }}">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="robots" content="index, follow">
+  <meta property="og:site_name" content="{{ site.company_name }}">
+  <meta property="og:locale" content="fr_CM">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ self.description() }}{% endblock %}">
+  <meta property="og:url" content="{{ request.url }}">
+  <meta property="og:image" content="{{ url_for('static', filename='img/og-cover.png', _external=True) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  {% if show_demo_banner %}
+  <div class="demo-banner" role="status">
+    <div class="container demo-banner-inner">
+      <span><strong>Version de démonstration</strong> — contenus, coordonnées et réalisations à valider par le client.</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('public.home') }}">
+        {{ logo() }}
+        <span class="brand-text">
+          <strong>{{ site.company_name }}</strong>
+          <small>{{ site.slogan }}</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="{{ url_for('public.home') }}" class="{% if request.endpoint == 'public.home' %}is-active{% endif %}">Accueil</a>
+        <a href="{{ url_for('public.about') }}" class="{% if request.endpoint == 'public.about' %}is-active{% endif %}">À propos</a>
+        <a href="{{ url_for('public.services') }}" class="{% if request.endpoint in ['public.services', 'public.service_detail'] %}is-active{% endif %}">Services</a>
+        <a href="{{ url_for('public.projects') }}" class="{% if request.endpoint in ['public.projects', 'public.project_detail'] %}is-active{% endif %}">Réalisations</a>
+        <a href="{{ url_for('public.contact') }}" class="{% if request.endpoint == 'public.contact' %}is-active{% endif %}">Contact</a>
+        <a href="{{ url_for('public.quote') }}" class="nav-cta-mobile">Demander un devis</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:{{ site.phone }}" aria-label="Appeler {{ site.phone_display }}">
+          {{ icon('phone') }}<span>{{ site.phone_display }}</span>
+        </a>
+        <a class="btn btn-primary btn-sm header-quote" href="{{ url_for('public.quote') }}">Demander un devis</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+          <span class="nav-toggle-open">{{ icon('menu') }}</span>
+          <span class="nav-toggle-close">{{ icon('close') }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-stack" role="status">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            {{ icon('alert') if category == 'error' else icon('check') }}
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="contenu">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="{{ url_for('public.home') }}">
+          {{ logo() }}
+          <span class="brand-text">
+            <strong>{{ site.company_name }}</strong>
+            <small>{{ site.slogan }}</small>
+          </span>
+        </a>
+        <p>Construction, travaux publics, rénovation et études au Cameroun. Un interlocuteur clair, du devis à la livraison.</p>
+        <div class="footer-social">
+          {% if site.facebook %}<a href="{{ site.facebook }}" rel="noopener" target="_blank">Facebook</a>{% endif %}
+          {% if site.linkedin %}<a href="{{ site.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navigation</h2>
+        <a href="{{ url_for('public.about') }}">À propos</a>
+        <a href="{{ url_for('public.services') }}">Services</a>
+        <a href="{{ url_for('public.projects') }}">Réalisations</a>
+        <a href="{{ url_for('public.contact') }}">Contact</a>
+        <a href="{{ url_for('public.quote') }}">Demander un devis</a>
+        <a href="{{ url_for('public.visit') }}">Demander une visite</a>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <a href="tel:{{ site.phone }}">{{ icon('phone') }} {{ site.phone_display }}</a>
+        <a href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_message|urlencode }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} WhatsApp</a>
+        <a href="mailto:{{ site.email }}">{{ icon('mail') }} {{ site.email }}</a>
+        <span class="footer-text">{{ icon('pin') }} {{ site.address }}</span>
+        <span class="footer-text">{{ icon('clock') }} {{ site.hours }}</span>
+      </div>
+
+      <div class="footer-col">
+        <h2>Informations</h2>
+        <a href="{{ url_for('public.legal') }}">Mentions légales</a>
+        <a href="{{ url_for('public.privacy') }}">Confidentialité</a>
+        <a href="{{ url_for('admin.login') }}">Espace administration</a>
+        <span class="footer-text footer-note">Site responsive / PWA — français.</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© {{ current_year }} {{ site.company_name }}. Tous droits réservés.</span>
+      <span>Réalisation : MC LIVE TECH — Yaoundé</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

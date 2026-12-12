@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 225" role="img" aria-labelledby="t">
+  <title id="t">Second œuvre</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4d7a"/><stop offset="1" stop-color="#081f38"/></linearGradient>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="360" height="225" fill="url(#bg)"/>
+  <rect width="360" height="225" fill="url(#g)"/>
+  <g fill="none" stroke="#eaf2f8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="70" y="62" width="100" height="108" rx="6"/>
+    <path d="M96 62V44h48v18M96 170v14h48v-14"/>
+    <path d="M98 104h44M98 128h44"/>
+  </g>
+  <g fill="none" stroke="#f28c28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M244 58l-28 54h26l-8 55 40-68h-26l16-41Z"/>
+    <path d="M206 174c0-14 9-24 21-24s21 10 21 24Z"/>
+    <path d="M227 150v-18"/>
+  </g>
+  <g fill="#9fb8cf" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" letter-spacing="1.5">
+    <text x="24" y="30">RÉSEAUX &amp; FINITIONS</text>
+  </g>
+</svg>

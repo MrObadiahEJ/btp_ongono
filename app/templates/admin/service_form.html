@@ -1,0 +1,94 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}{{ 'Modifier' if service else 'Nouveau' }} service — Administration{% endblock %}
+{% block page_title %}{{ 'Modifier le service' if service else 'Nouveau service' }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.services_list') }}">{{ icon('arrow') }} Retour aux services</a>
+
+<form method="post" enctype="multipart/form-data" class="admin-form" novalidate>
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+  <div class="admin-form-grid">
+    <section class="admin-panel">
+      <h2>Informations principales</h2>
+      <div class="field {% if errors.get('title') %}is-invalid{% endif %}">
+        <label for="title">Titre <span aria-hidden="true">*</span></label>
+        <input type="text" id="title" name="title" value="{{ form.get('title','') }}" required maxlength="150">
+        {% if errors.get('title') %}<p class="field-error">{{ errors.get('title') }}</p>{% endif %}
+      </div>
+      <div class="form-grid">
+        <div class="field {% if errors.get('category') %}is-invalid{% endif %}">
+          <label for="category">Catégorie <span aria-hidden="true">*</span></label>
+          <select id="category" name="category" required>
+            <option value="">Choisir…</option>
+            {% for category in SERVICE_CATEGORIES %}
+            <option value="{{ category }}" {% if form.get('category') == category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.get('category') %}<p class="field-error">{{ errors.get('category') }}</p>{% endif %}
+        </div>
+        <div class="field {% if errors.get('sort_order') %}is-invalid{% endif %}">
+          <label for="sort_order">Ordre d'affichage</label>
+          <input type="number" id="sort_order" name="sort_order" min="0" max="999" value="{{ form.get('sort_order', 0) }}">
+          {% if errors.get('sort_order') %}<p class="field-error">{{ errors.get('sort_order') }}</p>{% endif %}
+        </div>
+      </div>
+      <div class="field {% if errors.get('slug') %}is-invalid{% endif %}">
+        <label for="slug">Slug (URL)</label>
+        <input type="text" id="slug" name="slug" value="{{ form.get('slug','') }}" maxlength="90" placeholder="gros-oeuvre">
+        <p class="field-help">Laissez vide pour générer à partir du titre. Modifier le slug change l'URL publique.</p>
+        {% if errors.get('slug') %}<p class="field-error">{{ errors.get('slug') }}</p>{% endif %}
+      </div>
+      <div class="field {% if errors.get('short_description') %}is-invalid{% endif %}">
+        <label for="short_description">Description courte <span aria-hidden="true">*</span></label>
+        <textarea id="short_description" name="short_description" rows="3" required maxlength="400">{{ form.get('short_description','') }}</textarea>
+        {% if errors.get('short_description') %}<p class="field-error">{{ errors.get('short_description') }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="long_description">Description détaillée</label>
+        <textarea id="long_description" name="long_description" rows="8" maxlength="6000">{{ form.get('long_description','') }}</textarea>
+        <p class="field-help">Séparez les paragraphes par une ligne vide.</p>
+      </div>
+      <div class="field">
+        <label for="features">Prestations associées</label>
+        <textarea id="features" name="features" rows="6" maxlength="3000">{{ form.get('features','') }}</textarea>
+        <p class="field-help">Une prestation par ligne.</p>
+      </div>
+    </section>
+
+    <aside class="admin-form-side">
+      <section class="admin-panel">
+        <h2>Publication</h2>
+        <label class="switch">
+          <input type="checkbox" name="published" {% if form.get('published') %}checked{% endif %}>
+          <span><strong>Publier ce service</strong><small>Visible sur le site public</small></span>
+        </label>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Image</h2>
+        {% if form.get('image') %}
+        <img class="image-preview" src="{{ form.get('image') }}" alt="Aperçu de l'image du service">
+        {% endif %}
+        <div class="field {% if errors.get('image_file') %}is-invalid{% endif %}">
+          <label for="image_file">Téléverser une image</label>
+          <input type="file" id="image_file" name="image_file" accept=".jpg,.jpeg,.png,.webp">
+          <p class="field-help">JPG, PNG ou WebP — 5 Mo max.</p>
+          {% if errors.get('image_file') %}<p class="field-error">{{ errors.get('image_file') }}</p>{% endif %}
+        </div>
+        <div class="field {% if errors.get('image_url') %}is-invalid{% endif %}">
+          <label for="image_url">…ou chemin / URL de l'image</label>
+          <input type="text" id="image_url" name="image_url" value="{{ form.get('image_url','') }}" maxlength="500" placeholder="/static/img/service-gros-oeuvre.svg">
+          {% if errors.get('image_url') %}<p class="field-error">{{ errors.get('image_url') }}</p>{% endif %}
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <button class="btn btn-primary btn-block btn-lg" type="submit">{{ icon('check') }} Enregistrer</button>
+        <a class="btn btn-secondary btn-block" href="{{ url_for('admin.services_list') }}">Annuler</a>
+      </section>
+    </aside>
+  </div>
+</form>
+{% endblock %}

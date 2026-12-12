@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}{{ project.title }} — {{ site.company_name }}{% endblock %}
+{% block description %}{{ project.description[:155] }}{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span>
+      <a href="{{ url_for('public.projects') }}">Réalisations</a><span>/</span>
+      <span>{{ project.title }}</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">{{ project.category }}</p>
+    <h1>{{ project.title }}</h1>
+    <div class="page-hero-meta">
+      <span>{{ icon('pin') }} {{ project.location or 'Localisation à préciser' }}</span>
+      <span>{{ icon('calendar') }} {{ project.period or 'Période à préciser' }}</span>
+      <span class="badge {{ 'badge-green' if project.status == 'termine' else 'badge-amber' }}">{{ PROJECT_STATUSES[project.status] }}</span>
+      {% if project.is_demo %}<span class="badge badge-amber">Illustration — à remplacer</span>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail-layout">
+    <article class="prose">
+      <img class="detail-image" src="{{ project.image }}" alt="Illustration du projet {{ project.title }}" width="720" height="440">
+      {% if project.is_demo %}
+      <div class="notice notice-warning">
+        {{ icon('alert') }}
+        <p><strong>Fiche de démonstration.</strong> Ce contenu illustre la structure d'une fiche projet. Il ne doit pas être présenté comme un chantier réellement exécuté par {{ site.company_name }}.</p>
+      </div>
+      {% endif %}
+      {{ project.description|paragraphs }}
+    </article>
+
+    <aside class="detail-sidebar">
+      <div class="card sidebar-cta">
+        <h2>Un projet similaire ?</h2>
+        <p>Envoyez-nous les informations utiles : localisation, surface, plans éventuels et délai souhaité.</p>
+        <a class="btn btn-primary btn-block" href="{{ url_for('public.quote') }}">Demander un devis {{ icon('arrow') }}</a>
+        <a class="btn btn-secondary btn-block" href="{{ url_for('public.visit') }}">Demander une visite</a>
+        <hr>
+        <a class="sidebar-contact" href="tel:{{ site.phone }}">{{ icon('phone') }}<span><small>Appeler</small>{{ site.phone_display }}</span></a>
+        <a class="sidebar-contact" href="mailto:{{ site.email }}">{{ icon('mail') }}<span><small>E-mail</small>{{ site.email }}</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if others %}
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">À découvrir</p><h2>Autres réalisations</h2></div>
+      <a class="link-arrow" href="{{ url_for('public.projects') }}">Tout le portfolio {{ icon('arrow') }}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for other in others %}
+      <a class="project-card" href="{{ url_for('public.project_detail', slug=other.slug) }}">
+        <div class="project-card-media">
+          <img src="{{ other.image }}" alt="Illustration du projet {{ other.title }}" loading="lazy" width="400" height="260">
+          {% if other.is_demo %}<span class="badge badge-on-media badge-demo">Illustration</span>{% endif %}
+        </div>
+        <div class="project-card-body">
+          <div class="project-meta"><span class="tag">{{ other.category }}</span><span>{{ other.period or '' }}</span></div>
+          <h3>{{ other.title }}</h3>
+          <span class="card-link">Voir la fiche {{ icon('arrow') }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}{{ 'Modifier' if project else 'Nouvelle' }} réalisation — Administration{% endblock %}
+{% block page_title %}{{ 'Modifier la réalisation' if project else 'Nouvelle réalisation' }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.projects_list') }}">{{ icon('arrow') }} Retour aux réalisations</a>
+
+<form method="post" enctype="multipart/form-data" class="admin-form" novalidate>
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+  <div class="admin-form-grid">
+    <section class="admin-panel">
+      <h2>Présentation du projet</h2>
+      <div class="field {% if errors.get('title') %}is-invalid{% endif %}">
+        <label for="title">Titre <span aria-hidden="true">*</span></label>
+        <input type="text" id="title" name="title" value="{{ form.get('title','') }}" required maxlength="150">
+        {% if errors.get('title') %}<p class="field-error">{{ errors.get('title') }}</p>{% endif %}
+      </div>
+      <div class="form-grid">
+        <div class="field {% if errors.get('category') %}is-invalid{% endif %}">
+          <label for="category">Catégorie <span aria-hidden="true">*</span></label>
+          <select id="category" name="category" required>
+            <option value="">Choisir…</option>
+            {% for category in PROJECT_CATEGORIES %}
+            <option value="{{ category }}" {% if form.get('category') == category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.get('category') %}<p class="field-error">{{ errors.get('category') }}</p>{% endif %}
+        </div>
+        <div class="field {% if errors.get('status') %}is-invalid{% endif %}">
+          <label for="status">État du projet <span aria-hidden="true">*</span></label>
+          <select id="status" name="status" required>
+            {% for value, label in PROJECT_STATUSES.items() %}
+            <option value="{{ value }}" {% if form.get('status') == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.get('status') %}<p class="field-error">{{ errors.get('status') }}</p>{% endif %}
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="location">Localisation</label>
+          <input type="text" id="location" name="location" value="{{ form.get('location','') }}" maxlength="150" placeholder="Yaoundé, quartier…">
+        </div>
+        <div class="field">
+          <label for="period">Période</label>
+          <input type="text" id="period" name="period" value="{{ form.get('period','') }}" maxlength="80" placeholder="2025">
+        </div>
+      </div>
+      <div class="field {% if errors.get('slug') %}is-invalid{% endif %}">
+        <label for="slug">Slug (URL)</label>
+        <input type="text" id="slug" name="slug" value="{{ form.get('slug','') }}" maxlength="90">
+        <p class="field-help">Laissez vide pour générer à partir du titre.</p>
+        {% if errors.get('slug') %}<p class="field-error">{{ errors.get('slug') }}</p>{% endif %}
+      </div>
+      <div class="field {% if errors.get('description') %}is-invalid{% endif %}">
+        <label for="description">Description <span aria-hidden="true">*</span></label>
+        <textarea id="description" name="description" rows="9" required maxlength="5000">{{ form.get('description','') }}</textarea>
+        <p class="field-help">Séparez les paragraphes par une ligne vide.</p>
+        {% if errors.get('description') %}<p class="field-error">{{ errors.get('description') }}</p>{% endif %}
+      </div>
+    </section>
+
+    <aside class="admin-form-side">
+      <section class="admin-panel">
+        <h2>Publication</h2>
+        <label class="switch">
+          <input type="checkbox" name="published" {% if form.get('published') %}checked{% endif %}>
+          <span><strong>Publier cette réalisation</strong><small>Visible sur le site public</small></span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" name="is_demo" {% if form.get('is_demo') %}checked{% endif %}>
+          <span><strong>Contenu de démonstration</strong><small>Affiche un badge « Illustration » sur le site</small></span>
+        </label>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Photo du projet</h2>
+        {% if form.get('image') %}
+        <img class="image-preview" src="{{ form.get('image') }}" alt="Aperçu de l'image du projet">
+        {% endif %}
+        <div class="field {% if errors.get('image_file') %}is-invalid{% endif %}">
+          <label for="image_file">Téléverser une image</label>
+          <input type="file" id="image_file" name="image_file" accept=".jpg,.jpeg,.png,.webp">
+          <p class="field-help">JPG, PNG ou WebP — 5 Mo max.</p>
+          {% if errors.get('image_file') %}<p class="field-error">{{ errors.get('image_file') }}</p>{% endif %}
+        </div>
+        <div class="field {% if errors.get('image_url') %}is-invalid{% endif %}">
+          <label for="image_url">…ou chemin / URL de l'image</label>
+          <input type="text" id="image_url" name="image_url" value="{{ form.get('image_url','') }}" maxlength="500" placeholder="/static/img/project-1.svg">
+          {% if errors.get('image_url') %}<p class="field-error">{{ errors.get('image_url') }}</p>{% endif %}
+        </div>
+        <div class="notice notice-warning">
+          <p>Ne publiez que des photos dont l'entreprise détient les droits et qui correspondent à un chantier réel.</p>
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <button class="btn btn-primary btn-block btn-lg" type="submit">{{ icon('check') }} Enregistrer</button>
+        <a class="btn btn-secondary btn-block" href="{{ url_for('admin.projects_list') }}">Annuler</a>
+      </section>
+    </aside>
+  </div>
+</form>
+{% endblock %}

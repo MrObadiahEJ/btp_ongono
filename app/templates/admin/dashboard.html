@@ -1,0 +1,117 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Tableau de bord — Administration{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="stat-grid">
+  <a class="stat-card stat-accent" href="{{ url_for('admin.quotes_list', statut='nouveau') }}">
+    <span class="stat-icon">{{ icon('file') }}</span>
+    <strong>{{ counts.new_quotes }}</strong>
+    <span>Nouvelles demandes de devis</span>
+  </a>
+  <a class="stat-card" href="{{ url_for('admin.quotes_list', statut='en_cours') }}">
+    <span class="stat-icon">{{ icon('clock') }}</span>
+    <strong>{{ counts.open_quotes }}</strong>
+    <span>Demandes de devis ouvertes</span>
+  </a>
+  <a class="stat-card" href="{{ url_for('admin.visits_list', statut='en_attente') }}">
+    <span class="stat-icon">{{ icon('calendar') }}</span>
+    <strong>{{ counts.pending_visits }}</strong>
+    <span>Visites à traiter</span>
+  </a>
+  <a class="stat-card" href="{{ url_for('admin.services_list') }}">
+    <span class="stat-icon">{{ icon('building') }}</span>
+    <strong>{{ counts.published_services }} / {{ counts.published_projects }}</strong>
+    <span>Services / réalisations publiés</span>
+  </a>
+</div>
+
+<div class="admin-grid-2">
+  <section class="admin-panel">
+    <div class="panel-head">
+      <h2>Dernières demandes de devis</h2>
+      <a class="link-arrow" href="{{ url_for('admin.quotes_list') }}">Tout voir {{ icon('arrow') }}</a>
+    </div>
+    {% if recent_quotes %}
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Référence</th><th>Prospect</th><th>Service</th><th>Statut</th><th></th></tr></thead>
+        <tbody>
+          {% for quote in recent_quotes %}
+          <tr>
+            <td><span class="mono">{{ quote.reference }}</span><small>{{ quote.created_at|datetimefr }}</small></td>
+            <td><strong>{{ quote.full_name }}</strong><small>{{ quote.phone }}</small></td>
+            <td>{{ quote.service }}</td>
+            <td><span class="badge {{ quote.status|status_class }}">{{ QUOTE_STATUSES[quote.status] }}</span></td>
+            <td class="cell-action"><a class="icon-btn" href="{{ url_for('admin.quote_detail', quote_id=quote.id) }}" aria-label="Ouvrir">{{ icon('arrow') }}</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty-state small">Aucune demande pour le moment.</p>
+    {% endif %}
+  </section>
+
+  <section class="admin-panel">
+    <div class="panel-head">
+      <h2>Visites à traiter</h2>
+      <a class="link-arrow" href="{{ url_for('admin.visits_list') }}">Tout voir {{ icon('arrow') }}</a>
+    </div>
+    {% if recent_visits %}
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Référence</th><th>Prospect</th><th>Date souhaitée</th><th>Statut</th><th></th></tr></thead>
+        <tbody>
+          {% for visit in recent_visits %}
+          <tr>
+            <td><span class="mono">{{ visit.reference }}</span><small>{{ visit.created_at|datetimefr }}</small></td>
+            <td><strong>{{ visit.full_name }}</strong><small>{{ visit.phone }}</small></td>
+            <td>{{ visit.preferred_date|datefr }}<small>{{ visit.time_slot }}</small></td>
+            <td><span class="badge {{ visit.status|status_class }}">{{ VISIT_STATUSES[visit.status] }}</span></td>
+            <td class="cell-action"><a class="icon-btn" href="{{ url_for('admin.visit_detail', visit_id=visit.id) }}" aria-label="Ouvrir">{{ icon('arrow') }}</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty-state small">Aucune demande de visite.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="admin-panel">
+  <div class="panel-head">
+    <h2>Activité récente</h2>
+  </div>
+  {% if recent_activity %}
+  <ul class="activity-list">
+    {% for entry in recent_activity %}
+    <li>
+      <span class="activity-dot"></span>
+      <div>
+        <strong>{{ entry.action|replace('_', ' ')|capitalize }}</strong>
+        {% if entry.detail %}<span> — {{ entry.detail }}</span>{% endif %}
+        <small>{{ entry.created_at|datetimefr }}{% if entry.user_name %} · {{ entry.user_name }}{% endif %}</small>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-state small">Aucune activité enregistrée.</p>
+  {% endif %}
+</section>
+
+<section class="admin-panel admin-quick">
+  <h2>Actions rapides</h2>
+  <div class="quick-actions">
+    <a class="quick-action" href="{{ url_for('admin.service_new') }}">{{ icon('plus') }} Nouveau service</a>
+    <a class="quick-action" href="{{ url_for('admin.project_new') }}">{{ icon('plus') }} Nouvelle réalisation</a>
+    <a class="quick-action" href="{{ url_for('admin.quotes_list', statut='nouveau') }}">{{ icon('file') }} Traiter les devis</a>
+    <a class="quick-action" href="{{ url_for('admin.visits_list', statut='en_attente') }}">{{ icon('calendar') }} Traiter les visites</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Mentions légales — {{ site.company_name }}{% endblock %}
+{% block description %}Mentions légales du site de {{ site.company_name }}.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span><span>Mentions légales</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">Informations légales</p>
+    <h1>Mentions légales</h1>
+    <p class="lead">Dernière mise à jour : {{ site.legal_updated }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose prose-narrow">
+    <div class="notice notice-warning">
+      <p><strong>À valider par le client.</strong> Les informations d'identification ci-dessous doivent être complétées avec les données officielles de l'entreprise avant la mise en ligne.</p>
+    </div>
+
+    <h2>Éditeur du site</h2>
+    <p><strong>{{ site.company_name }}</strong><br>
+    Activité : bâtiment et travaux publics<br>
+    Adresse : {{ site.address }}<br>
+    Téléphone : <a href="tel:{{ site.phone }}">{{ site.phone_display }}</a><br>
+    E-mail : <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p>Numéro d'identification fiscale, numéro de contribuable, capital social et forme juridique : à compléter par le client.</p>
+
+    <h2>Responsable de publication</h2>
+    <p>Le représentant légal de {{ site.company_name }}, dont le nom sera précisé après validation.</p>
+
+    <h2>Hébergement</h2>
+    <p>Le nom de l'hébergeur, son adresse et ses coordonnées seront précisés au moment de la mise en production. Aucune offre gratuite n'est présentée comme une garantie permanente.</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, illustrations, photographies et éléments graphiques présents sur ce site sont protégés. Toute reproduction sans autorisation écrite est interdite. Les photographies de chantiers ne sont publiées qu'avec l'accord du client et les autorisations nécessaires.</p>
+
+    <h2>Responsabilité</h2>
+    <p>Les informations présentées ont un caractère indicatif. Elles ne constituent pas un devis ferme ni un engagement contractuel. Un devis est établi séparément après étude du besoin.</p>
+
+    <h2>Contact</h2>
+    <p>Pour toute question relative au site : <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Demander un devis — {{ site.company_name }}{% endblock %}
+{% block description %}Décrivez votre projet et envoyez une demande de devis à {{ site.company_name }}. Réponse par téléphone, WhatsApp ou e-mail.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span><span>Demande de devis</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">Demande de devis</p>
+    <h1>Décrivez votre projet</h1>
+    <p class="lead">Plus votre demande est précise, plus notre réponse sera utile. Aucun compte n'est nécessaire.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container form-layout">
+    <div class="form-card">
+      {% if errors.form %}
+      <div class="notice notice-error">{{ icon('alert') }}<p>{{ errors.form }}</p></div>
+      {% endif %}
+      {% if errors %}
+      <div class="notice notice-error" role="alert">
+        {{ icon('alert') }}
+        <p>Certains champs doivent être corrigés avant l'envoi. Vérifiez les messages ci-dessous.</p>
+      </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('public.quote') }}" novalidate data-form>
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Site web</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <fieldset>
+          <legend>Vos coordonnées</legend>
+          <div class="form-grid">
+            <div class="field {% if errors.full_name %}is-invalid{% endif %}">
+              <label for="full_name">Nom complet <span aria-hidden="true">*</span></label>
+              <input type="text" id="full_name" name="full_name" value="{{ form.full_name or '' }}" required autocomplete="name" maxlength="120">
+              {% if errors.full_name %}<p class="field-error">{{ errors.full_name }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.phone %}is-invalid{% endif %}">
+              <label for="phone">Téléphone <span aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" value="{{ form.phone or '' }}" required autocomplete="tel" maxlength="30" placeholder="+237 6 XX XX XX XX">
+              {% if errors.phone %}<p class="field-error">{{ errors.phone }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.email %}is-invalid{% endif %}">
+              <label for="email">E-mail <small>(facultatif)</small></label>
+              <input type="email" id="email" name="email" value="{{ form.email or '' }}" autocomplete="email" maxlength="160">
+              {% if errors.email %}<p class="field-error">{{ errors.email }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.city %}is-invalid{% endif %}">
+              <label for="city">Ville / commune <span aria-hidden="true">*</span></label>
+              <input type="text" id="city" name="city" value="{{ form.city or '' }}" required autocomplete="address-level2" maxlength="120" placeholder="Yaoundé">
+              {% if errors.city %}<p class="field-error">{{ errors.city }}</p>{% endif %}
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Votre projet</legend>
+          <div class="form-grid">
+            <div class="field {% if errors.project_location %}is-invalid{% endif %}">
+              <label for="project_location">Localisation du projet</label>
+              <input type="text" id="project_location" name="project_location" value="{{ form.project_location or '' }}" maxlength="180" placeholder="Quartier, ville, repère">
+              {% if errors.project_location %}<p class="field-error">{{ errors.project_location }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.service %}is-invalid{% endif %}">
+              <label for="service">Service recherché <span aria-hidden="true">*</span></label>
+              <select id="service" name="service" required>
+                <option value="">Choisir un service…</option>
+                {% for service in services %}
+                <option value="{{ service.title }}" {% if form.service == service.title %}selected{% endif %}>{{ service.title }}</option>
+                {% endfor %}
+                <option value="Autre / à préciser" {% if form.service == 'Autre / à préciser' %}selected{% endif %}>Autre / à préciser</option>
+              </select>
+              {% if errors.service %}<p class="field-error">{{ errors.service }}</p>{% endif %}
+            </div>
+          </div>
+
+          <div class="field {% if errors.description %}is-invalid{% endif %}">
+            <label for="description">Description du besoin <span aria-hidden="true">*</span></label>
+            <textarea id="description" name="description" rows="6" required maxlength="2000" placeholder="Type de construction, surface, état actuel, travaux envisagés…">{{ form.description or '' }}</textarea>
+            <div class="field-help"><span>10 caractères minimum.</span><span data-counter="description"></span></div>
+            {% if errors.description %}<p class="field-error">{{ errors.description }}</p>{% endif %}
+          </div>
+
+          <div class="form-grid">
+            <div class="field {% if errors.budget %}is-invalid{% endif %}">
+              <label for="budget">Budget indicatif</label>
+              <select id="budget" name="budget">
+                <option value="">Non précisé</option>
+                {% for budget in BUDGETS %}
+                <option value="{{ budget }}" {% if form.budget == budget %}selected{% endif %}>{{ budget }}</option>
+                {% endfor %}
+              </select>
+              {% if errors.budget %}<p class="field-error">{{ errors.budget }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.desired_start %}is-invalid{% endif %}">
+              <label for="desired_start">Démarrage souhaité</label>
+              <input type="date" id="desired_start" name="desired_start" value="{{ form.desired_start or '' }}">
+              {% if errors.desired_start %}<p class="field-error">{{ errors.desired_start }}</p>{% endif %}
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="extra">Informations complémentaires</label>
+            <textarea id="extra" name="extra" rows="3" maxlength="2000" placeholder="Plans disponibles, contraintes d'accès, échéances…">{{ form.extra or '' }}</textarea>
+          </div>
+        </fieldset>
+
+        <div class="field field-checkbox {% if errors.consent %}is-invalid{% endif %}">
+          <label class="checkbox">
+            <input type="checkbox" name="consent" {% if form.consent %}checked{% endif %} required>
+            <span>J'accepte que mes informations soient utilisées pour traiter ma demande. <a href="{{ url_for('public.privacy') }}">Politique de confidentialité</a>.</span>
+          </label>
+          {% if errors.consent %}<p class="field-error">{{ errors.consent }}</p>{% endif %}
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit" data-submit>Envoyer ma demande {{ icon('arrow') }}</button>
+          <p class="form-legal">La demande n'est considérée comme envoyée qu'après confirmation du serveur.</p>
+        </div>
+      </form>
+    </div>
+
+    <aside class="form-side">
+      <div class="card sidebar-cta">
+        <h2>Comment ça se passe ?</h2>
+        <ol class="steps-small">
+          <li><span>1</span><div><strong>Vous décrivez</strong><p>Votre besoin, le lieu et le délai souhaité.</p></div></li>
+          <li><span>2</span><div><strong>Nous étudions</strong><p>Un interlocuteur vous recontacte pour préciser.</p></div></li>
+          <li><span>3</span><div><strong>Vous recevez un devis</strong><p>Les prestations et hypothèses sont explicitées.</p></div></li>
+        </ol>
+        <hr>
+        <a class="sidebar-contact" href="tel:{{ site.phone }}">{{ icon('phone') }}<span><small>Préférer appeler ?</small>{{ site.phone_display }}</span></a>
+        <a class="sidebar-contact" href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_message|urlencode }}" target="_blank" rel="noopener">{{ icon('whatsapp') }}<span><small>WhatsApp</small>Écrire un message</span></a>
+      </div>
+      <div class="notice notice-info">
+        {{ icon('shield') }}
+        <p>Vos données servent uniquement au traitement de votre demande. Elles ne sont pas revendues.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}{{ quote.reference }} — Administration{% endblock %}
+{% block page_title %}Demande de devis {{ quote.reference }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.quotes_list') }}">{{ icon('arrow') }} Retour aux demandes</a>
+
+<div class="admin-form-grid">
+  <div class="admin-detail-main">
+    <section class="admin-panel">
+      <div class="panel-head">
+        <h2>Coordonnées</h2>
+        <span class="badge {{ quote.status|status_class }}">{{ QUOTE_STATUSES[quote.status] }}</span>
+      </div>
+      <dl class="detail-grid">
+        <div><dt>Nom complet</dt><dd>{{ quote.full_name }}</dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:{{ quote.phone }}">{{ quote.phone }}</a></dd></div>
+        <div><dt>E-mail</dt><dd>{% if quote.email %}<a href="mailto:{{ quote.email }}">{{ quote.email }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>Ville / commune</dt><dd>{{ quote.city }}</dd></div>
+        <div><dt>Localisation du projet</dt><dd>{{ quote.project_location or '—' }}</dd></div>
+        <div><dt>Service demandé</dt><dd>{{ quote.service }}</dd></div>
+        <div><dt>Budget indicatif</dt><dd>{{ quote.budget or '—' }}</dd></div>
+        <div><dt>Démarrage souhaité</dt><dd>{{ quote.desired_start|datefr }}</dd></div>
+        <div><dt>Reçue le</dt><dd>{{ quote.created_at|datetimefr }}</dd></div>
+        <div><dt>Dernière mise à jour</dt><dd>{{ quote.updated_at|datetimefr }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Description du besoin</h2>
+      <div class="message-block">{{ quote.description|paragraphs }}</div>
+      {% if quote.extra %}
+      <h3>Informations complémentaires</h3>
+      <div class="message-block">{{ quote.extra|paragraphs }}</div>
+      {% endif %}
+    </section>
+
+    <section class="admin-panel">
+      <h2>Contact rapide</h2>
+      <div class="quick-actions">
+        <a class="quick-action" href="tel:{{ quote.phone }}">{{ icon('phone') }} Appeler</a>
+        <a class="quick-action" href="https://wa.me/{{ quote.phone|digits }}?text={{ ('Bonjour ' ~ quote.full_name ~ ', nous avons bien reçu votre demande ' ~ quote.reference ~ '.')|urlencode }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} WhatsApp</a>
+        {% if quote.email %}<a class="quick-action" href="mailto:{{ quote.email }}?subject={{ ('Votre demande ' ~ quote.reference)|urlencode }}">{{ icon('mail') }} E-mail</a>{% endif %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="admin-form-side">
+    <section class="admin-panel">
+      <h2>Traitement</h2>
+      <form method="post">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="status">Statut</label>
+          <select id="status" name="status">
+            {% for value, label in QUOTE_STATUSES.items() %}
+            <option value="{{ value }}" {% if quote.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="internal_note">Note interne</label>
+          <textarea id="internal_note" name="internal_note" rows="5" maxlength="2000" placeholder="Appel effectué, informations à demander, prochaine étape…">{{ quote.internal_note }}</textarea>
+          <p class="field-help">Visible uniquement dans l'administration.</p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">{{ icon('check') }} Enregistrer</button>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Référence</h2>
+      <p class="mono reference-big">{{ quote.reference }}</p>
+      <p class="admin-hint">Communiquez cette référence au prospect pour faciliter le suivi.</p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

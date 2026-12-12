@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Visite demandée — {{ site.company_name }}{% endblock %}
+{% block description %}Confirmation de réception de votre demande de visite.{% endblock %}
+
+{% block content %}
+<section class="section confirmation">
+  <div class="container confirmation-inner">
+    <div class="confirmation-icon">{{ icon('check') }}</div>
+    <p class="eyebrow">Demande reçue</p>
+    <h1>Votre demande de visite est enregistrée</h1>
+    <p class="lead">Nous avons bien reçu votre préférence de date et de lieu. <strong>La visite n'est pas encore confirmée</strong> : notre équipe vous recontacte pour valider le créneau ou en proposer un autre.</p>
+    {% if reference %}
+    <p class="reference">Référence de votre demande : <strong>{{ reference }}</strong></p>
+    {% endif %}
+    <div class="confirmation-actions">
+      <a class="btn btn-primary" href="{{ url_for('public.home') }}">Retour à l'accueil</a>
+      <a class="btn btn-secondary" href="{{ url_for('public.contact') }}">Nous contacter</a>
+    </div>
+    <div class="notice notice-warning confirmation-note">
+      {{ icon('alert') }}
+      <p>Aucun créneau n'est réservé automatiquement. Attendez la confirmation de l'entreprise avant de vous déplacer.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

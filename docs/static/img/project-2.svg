@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="t d">
+  <title id="t">Illustration — voirie et assainissement</title>
+  <desc id="d">Illustration de démonstration de travaux de voirie, de drainage et d'aménagement extérieur.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3459"/><stop offset="1" stop-color="#06182b"/></linearGradient>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="140" cy="80" r="130" fill="#f28c28" opacity=".06"/>
+
+  <!-- Perspective route -->
+  <g fill="none" stroke="#dfe9f2" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M120 430L330 120h140l210 310"/>
+    <path d="M196 430l130-310h48l130 310"/>
+    <path d="M120 430h560"/>
+  </g>
+  <g stroke="#f28c28" stroke-width="3" stroke-dasharray="18 20" stroke-linecap="round">
+    <path d="M400 430V120"/>
+  </g>
+  <g stroke="#fff" stroke-opacity=".2" stroke-width="1.4">
+    <path d="M262 430l86-310M538 430l-86-310"/>
+  </g>
+
+  <!-- Tuyaux / drainage -->
+  <g fill="none" stroke="#f28c28" stroke-width="2.4">
+    <circle cx="170" cy="380" r="34"/>
+    <circle cx="170" cy="380" r="22"/>
+    <path d="M204 380h94" stroke-dasharray="7 7"/>
+    <path d="M298 380v-38h58"/>
+    <rect x="356" y="318" width="54" height="24" rx="3"/>
+    <path d="M410 330h70"/>
+  </g>
+
+  <!-- Engins -->
+  <g>
+    <rect x="576" y="352" width="92" height="42" rx="6" fill="#f28c28" opacity=".9"/>
+    <rect x="596" y="326" width="44" height="30" rx="5" fill="#f28c28" opacity=".65"/>
+    <circle cx="600" cy="400" r="15" fill="#071a2f" stroke="#f28c28" stroke-width="3"/>
+    <circle cx="648" cy="400" r="15" fill="#071a2f" stroke="#f28c28" stroke-width="3"/>
+  </g>
+
+  <!-- Bornes / cotes -->
+  <g stroke="#8fa9c2" stroke-width="1.4">
+    <path d="M92 430v-54M84 376h16"/>
+    <path d="M710 430v-80M702 350h16"/>
+  </g>
+
+  <g fill="#f7b267" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" letter-spacing="2.2">
+    <text x="44" y="52">ILLUSTRATION — À REMPLACER PAR UNE PHOTO RÉELLE</text>
+  </g>
+  <g fill="#7f9ab3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" letter-spacing="1.4">
+    <text x="44" y="470">EXEMPLE DE FICHE PROJET · TRAVAUX PUBLICS</text>
+  </g>
+</svg>

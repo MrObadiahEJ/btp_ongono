@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="t d">
+  <title id="t">Carte indicative de Yaoundé</title>
+  <desc id="d">Illustration cartographique stylisée, sans valeur de navigation.</desc>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#0b2545" stroke-opacity=".06"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f5ee"/><stop offset="1" stop-color="#eee9df"/></linearGradient>
+  </defs>
+  <rect width="900" height="380" fill="url(#bg)"/>
+  <rect width="900" height="380" fill="url(#grid)"/>
+
+  <!-- Zones -->
+  <g fill="#0b2545" opacity=".045">
+    <path d="M60 90h180v90H60zM280 40h160v70H280zM680 70h140v100H680zM120 250h120v80H120zM600 250h180v80H600z"/>
+  </g>
+
+  <!-- Rivière -->
+  <path d="M-20 300c120-40 180 20 280-10s150-90 270-70 190 60 290 20 100-50 120-40" fill="none" stroke="#8fc7de" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+  <path d="M-20 300c120-40 180 20 280-10s150-90 270-70 190 60 290 20 100-50 120-40" fill="none" stroke="#c6e5f0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Routes -->
+  <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round">
+    <path d="M50 180h800M430 10v360M160 30l300 330M760 20L470 360"/>
+  </g>
+  <g fill="none" stroke="#d8d2c6" stroke-width="2" stroke-linecap="round">
+    <path d="M50 180h800M430 10v360M160 30l300 330M760 20L470 360"/>
+  </g>
+  <g fill="none" stroke="#f28c28" stroke-width="4" stroke-linecap="round" opacity=".8">
+    <path d="M50 180h260M620 180h230M430 10v110M430 260v110"/>
+  </g>
+
+  <!-- Repère -->
+  <g transform="translate(450 190)">
+    <path d="M0 42C0 42-30 18-30 0a30 30 0 1 1 60 0c0 18-30 42-30 42Z" fill="#f28c28" stroke="#0b2545" stroke-width="3"/>
+    <circle cx="0" cy="0" r="11" fill="#0b2545"/>
+  </g>
+
+  <g fill="#0b2545" font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="450" y="260" text-anchor="middle" font-size="20" font-weight="700">Yaoundé</text>
+    <text x="450" y="282" text-anchor="middle" font-size="11" letter-spacing="2" fill="#6b7c8d">LOCALISATION INDICATIVE</text>
+  </g>
+  <g fill="#6b7c8d" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" letter-spacing="1.4">
+    <text x="28" y="30">CAMEROUN · RÉGION DU CENTRE</text>
+    <text x="682" y="352">FOND DE CARTE ILLUSTRATIF</text>
+  </g>
+  <g fill="#0b2545" opacity=".18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" letter-spacing="1.2">
+    <text x="90" y="115">BASTOS</text>
+    <text x="305" y="78">ESSOS</text>
+    <text x="705" y="115">NSAM</text>
+    <text x="154" y="292">MVOG-ADA</text>
+    <text x="636" y="292">BIYEM-ASSI</text>
+  </g>
+</svg>

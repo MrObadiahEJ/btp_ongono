@@ -1,0 +1,140 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Paramètres — Administration{% endblock %}
+{% block page_title %}Paramètres du site{% endblock %}
+
+{% block content %}
+<div class="notice notice-warning">
+  {{ icon('alert') }}
+  <p>Les coordonnées livrées avec la démonstration sont des valeurs de travail. Remplacez-les par les informations officielles validées par le client avant la mise en production.</p>
+</div>
+
+<form method="post" class="admin-form" novalidate>
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+  <section class="admin-panel">
+    <h2>Identité de l'entreprise</h2>
+    <div class="form-grid">
+      <div class="field {% if errors.get('company_name') %}is-invalid{% endif %}">
+        <label for="company_name">Nom de l'entreprise <span aria-hidden="true">*</span></label>
+        <input type="text" id="company_name" name="company_name" value="{{ values.get('company_name','') }}" required maxlength="120">
+        {% if errors.get('company_name') %}<p class="field-error">{{ errors.get('company_name') }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="slogan">Slogan</label>
+        <input type="text" id="slogan" name="slogan" value="{{ values.get('slogan','') }}" maxlength="160">
+      </div>
+    </div>
+    <div class="field">
+      <label for="seo_description">Description pour les moteurs de recherche</label>
+      <textarea id="seo_description" name="seo_description" rows="3" maxlength="300">{{ values.get('seo_description','') }}</textarea>
+      <p class="field-help">Environ 150 à 160 caractères recommandés.</p>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <h2>Coordonnées</h2>
+    <div class="form-grid">
+      <div class="field {% if errors.get('phone') %}is-invalid{% endif %}">
+        <label for="phone">Téléphone (lien tel:)</label>
+        <input type="text" id="phone" name="phone" value="{{ values.get('phone','') }}" maxlength="30" placeholder="+237690000000">
+      </div>
+      <div class="field">
+        <label for="phone_display">Téléphone affiché</label>
+        <input type="text" id="phone_display" name="phone_display" value="{{ values.get('phone_display','') }}" maxlength="40" placeholder="+237 6 90 00 00 00">
+      </div>
+      <div class="field {% if errors.get('whatsapp') %}is-invalid{% endif %}">
+        <label for="whatsapp">Numéro WhatsApp (chiffres uniquement)</label>
+        <input type="text" id="whatsapp" name="whatsapp" value="{{ values.get('whatsapp','') }}" maxlength="20" placeholder="237690000000">
+        {% if errors.get('whatsapp') %}<p class="field-error">{{ errors.get('whatsapp') }}</p>{% endif %}
+      </div>
+      <div class="field {% if errors.get('email') %}is-invalid{% endif %}">
+        <label for="email">E-mail public <span aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" value="{{ values.get('email','') }}" required maxlength="160">
+        {% if errors.get('email') %}<p class="field-error">{{ errors.get('email') }}</p>{% endif %}
+      </div>
+      <div class="field {% if errors.get('notify_email') %}is-invalid{% endif %}">
+        <label for="notify_email">E-mail de notification des demandes <span aria-hidden="true">*</span></label>
+        <input type="email" id="notify_email" name="notify_email" value="{{ values.get('notify_email','') }}" required maxlength="160">
+        {% if errors.get('notify_email') %}<p class="field-error">{{ errors.get('notify_email') }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="hours">Horaires</label>
+        <input type="text" id="hours" name="hours" value="{{ values.get('hours','') }}" maxlength="160">
+      </div>
+    </div>
+    <div class="field">
+      <label for="whatsapp_message">Message WhatsApp prérempli</label>
+      <textarea id="whatsapp_message" name="whatsapp_message" rows="2" maxlength="300">{{ values.get('whatsapp_message','') }}</textarea>
+    </div>
+    <div class="field">
+      <label for="address">Adresse</label>
+      <textarea id="address" name="address" rows="2" maxlength="240">{{ values.get('address','') }}</textarea>
+    </div>
+    <div class="form-grid">
+      <div class="field {% if errors.get('map_url') %}is-invalid{% endif %}">
+        <label for="map_url">Lien carte</label>
+        <input type="url" id="map_url" name="map_url" value="{{ values.get('map_url','') }}" maxlength="500">
+        {% if errors.get('map_url') %}<p class="field-error">{{ errors.get('map_url') }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="map_label">Libellé du lien carte</label>
+        <input type="text" id="map_label" name="map_label" value="{{ values.get('map_label','') }}" maxlength="80">
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <h2>Contenus de la page « À propos »</h2>
+    <div class="field">
+      <label for="about_history">Histoire de l'entreprise</label>
+      <textarea id="about_history" name="about_history" rows="6" maxlength="4000">{{ values.get('about_history','') }}</textarea>
+      <p class="field-help">Séparez les paragraphes par une ligne vide.</p>
+    </div>
+    <div class="field">
+      <label for="about_mission">Mission</label>
+      <textarea id="about_mission" name="about_mission" rows="3" maxlength="2000">{{ values.get('about_mission','') }}</textarea>
+    </div>
+    <div class="field">
+      <label for="about_values">Valeurs</label>
+      <textarea id="about_values" name="about_values" rows="6" maxlength="2000">{{ values.get('about_values','') }}</textarea>
+      <p class="field-help">Une valeur par ligne.</p>
+    </div>
+    <div class="field">
+      <label for="about_team">Équipe</label>
+      <textarea id="about_team" name="about_team" rows="4" maxlength="3000">{{ values.get('about_team','') }}</textarea>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="intervention_areas">Zones d'intervention</label>
+        <input type="text" id="intervention_areas" name="intervention_areas" value="{{ values.get('intervention_areas','') }}" maxlength="240">
+      </div>
+      <div class="field">
+        <label for="legal_updated">Date de mise à jour des pages légales</label>
+        <input type="text" id="legal_updated" name="legal_updated" value="{{ values.get('legal_updated','') }}" maxlength="40">
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <h2>Réseaux sociaux</h2>
+    <div class="form-grid">
+      <div class="field {% if errors.get('facebook') %}is-invalid{% endif %}">
+        <label for="facebook">Page Facebook</label>
+        <input type="url" id="facebook" name="facebook" value="{{ values.get('facebook','') }}" maxlength="300">
+        {% if errors.get('facebook') %}<p class="field-error">{{ errors.get('facebook') }}</p>{% endif %}
+      </div>
+      <div class="field {% if errors.get('linkedin') %}is-invalid{% endif %}">
+        <label for="linkedin">Page LinkedIn</label>
+        <input type="url" id="linkedin" name="linkedin" value="{{ values.get('linkedin','') }}" maxlength="300">
+        {% if errors.get('linkedin') %}<p class="field-error">{{ errors.get('linkedin') }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <button class="btn btn-primary btn-lg" type="submit">{{ icon('check') }} Enregistrer les paramètres</button>
+    <a class="btn btn-secondary" href="{{ url_for('admin.dashboard') }}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

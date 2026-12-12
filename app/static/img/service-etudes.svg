@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 225" role="img" aria-labelledby="t">
+  <title id="t">Études, plans et devis</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a63"/><stop offset="1" stop-color="#06182b"/></linearGradient>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="360" height="225" fill="url(#bg)"/>
+  <rect width="360" height="225" fill="url(#g)"/>
+  <g fill="#f7fafc" fill-opacity=".94" stroke="#c9d8e6" stroke-width="1.2">
+    <rect x="92" y="44" width="150" height="136" rx="4"/>
+  </g>
+  <g fill="none" stroke="#8aa6bf" stroke-width="1.1">
+    <path d="M110 66h114M110 82h86M110 98h114M110 114h64"/>
+    <rect x="110" y="130" width="52" height="34"/>
+    <path d="M110 164h52M136 130v34M162 130l-26 34"/>
+  </g>
+  <g fill="none" stroke="#f28c28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M238 176l58-58 18 18-58 58-26 8z"/>
+    <path d="M288 128l8-24 18 18z"/>
+    <path d="M252 78l10 10"/>
+  </g>
+  <g fill="#9fb8cf" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" letter-spacing="1.5">
+    <text x="24" y="30">ÉTUDES &amp; DEVIS</text>
+  </g>
+</svg>

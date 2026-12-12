@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="title desc">
+  <title id="title">Plan technique d'un bâtiment en construction</title>
+  <desc id="desc">Illustration de style plan d'architecte : structure d'un immeuble, grue et lignes de mesure.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2a49"/>
+      <stop offset="1" stop-color="#071a2f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f28c28"/>
+      <stop offset="1" stop-color="#ffb865"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="520" fill="url(#bg)"/>
+  <rect width="640" height="520" fill="url(#grid)"/>
+  <circle cx="520" cy="86" r="150" fill="#f28c28" opacity="0.07"/>
+  <circle cx="86" cy="470" r="110" fill="#f28c28" opacity="0.045"/>
+
+  <!-- Sol -->
+  <path d="M36 432h568" stroke="#f28c28" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M60 444h520M84 456h472" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- Structure principale -->
+  <g fill="none" stroke="#dfe9f2" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M142 432V196l150-74 150 74v236"/>
+    <path d="M142 196l150 74 150-74"/>
+    <path d="M142 266h300M142 326h300M142 380h300"/>
+    <path d="M202 432V266M262 432V266M322 432V266M382 432V266"/>
+  </g>
+
+  <!-- Baies et volumes -->
+  <g stroke="#f28c28" stroke-width="1.6" fill="#f28c28" fill-opacity="0.10">
+    <rect x="207" y="281" width="44" height="38" rx="2"/>
+    <rect x="267" y="281" width="44" height="38" rx="2"/>
+    <rect x="327" y="281" width="44" height="38" rx="2"/>
+    <rect x="207" y="335" width="44" height="39" rx="2"/>
+    <rect x="327" y="335" width="44" height="39" rx="2"/>
+    <rect x="297" y="392" width="44" height="40" rx="2"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.4">
+    <path d="M207 300h44M207 354h44M327 354h44"/>
+    <path d="M229 281v38M289 281v38M349 281v38"/>
+  </g>
+
+  <!-- Toit / niveau supérieur -->
+  <path d="M142 196l150-74 150 74" fill="none" stroke="#f28c28" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Grue -->
+  <g stroke="url(#accent)" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M512 432V128"/>
+    <path d="M468 128h88"/>
+    <path d="M512 128l-34 42M512 128l34 42"/>
+    <path d="M556 128v52" stroke-dasharray="4 5"/>
+    <path d="M512 128l26-14 18 14"/>
+  </g>
+  <rect x="545" y="180" width="22" height="18" rx="2" fill="#f28c28"/>
+  <path d="M556 198v24" stroke="#f28c28" stroke-width="2"/>
+
+  <!-- Cotes -->
+  <g stroke="#8fa9c2" stroke-width="1.1" stroke-opacity="0.75">
+    <path d="M116 196v236M110 196h12M110 432h12"/>
+    <path d="M142 462h300M142 456v12M442 456v12"/>
+  </g>
+  <g fill="#9fb8cf" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" letter-spacing="1.4">
+    <text x="76" y="322" transform="rotate(-90 76 322)">HAUTEUR R+2</text>
+    <text x="252" y="480">FAÇADE PRINCIPALE</text>
+    <text x="36" y="52" fill="#f7b267">PLAN DE CHANTIER — BÂTIMENT</text>
+    <text x="36" y="70" fill="#7f9ab3" font-size="9">ÉCHELLE INDICATIVE · ILLUSTRATION</text>
+  </g>
+
+  <!-- Repères -->
+  <g fill="none" stroke="#f28c28" stroke-opacity="0.5" stroke-width="1">
+    <circle cx="142" cy="432" r="5"/>
+    <circle cx="442" cy="432" r="5"/>
+    <circle cx="292" cy="122" r="5"/>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}{{ visit.reference }} — Administration{% endblock %}
+{% block page_title %}Demande de visite {{ visit.reference }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.visits_list') }}">{{ icon('arrow') }} Retour aux visites</a>
+
+{% if visit.status == 'en_attente' %}
+<div class="notice notice-warning">
+  {{ icon('alert') }}
+  <p><strong>À confirmer manuellement.</strong> Le visiteur a indiqué une préférence de date. Contactez-le avant tout déplacement.</p>
+</div>
+{% endif %}
+
+<div class="admin-form-grid">
+  <div class="admin-detail-main">
+    <section class="admin-panel">
+      <div class="panel-head">
+        <h2>Coordonnées et visite</h2>
+        <span class="badge {{ visit.status|status_class }}">{{ VISIT_STATUSES[visit.status] }}</span>
+      </div>
+      <dl class="detail-grid">
+        <div><dt>Nom complet</dt><dd>{{ visit.full_name }}</dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:{{ visit.phone }}">{{ visit.phone }}</a></dd></div>
+        <div><dt>E-mail</dt><dd>{% if visit.email %}<a href="mailto:{{ visit.email }}">{{ visit.email }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt>Adresse du chantier</dt><dd>{{ visit.site_address }}</dd></div>
+        <div><dt>Date souhaitée</dt><dd>{{ visit.preferred_date|datefr }}</dd></div>
+        <div><dt>Plage horaire</dt><dd>{{ visit.time_slot }}</dd></div>
+        <div><dt>Reçue le</dt><dd>{{ visit.created_at|datetimefr }}</dd></div>
+        <div><dt>Dernière mise à jour</dt><dd>{{ visit.updated_at|datetimefr }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Objet de la visite</h2>
+      <div class="message-block">{{ visit.purpose|paragraphs }}</div>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Contact rapide</h2>
+      <div class="quick-actions">
+        <a class="quick-action" href="tel:{{ visit.phone }}">{{ icon('phone') }} Appeler</a>
+        <a class="quick-action" href="https://wa.me/{{ visit.phone|digits }}?text={{ ('Bonjour ' ~ visit.full_name ~ ', concernant votre demande de visite ' ~ visit.reference ~ '.')|urlencode }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} WhatsApp</a>
+        {% if visit.email %}<a class="quick-action" href="mailto:{{ visit.email }}?subject={{ ('Votre demande de visite ' ~ visit.reference)|urlencode }}">{{ icon('mail') }} E-mail</a>{% endif %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="admin-form-side">
+    <section class="admin-panel">
+      <h2>Traitement</h2>
+      <form method="post">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="status">Statut</label>
+          <select id="status" name="status">
+            {% for value, label in VISIT_STATUSES.items() %}
+            <option value="{{ value }}" {% if visit.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="internal_note">Note interne</label>
+          <textarea id="internal_note" name="internal_note" rows="5" maxlength="2000" placeholder="Créneau confirmé, motif du refus, nouvelle proposition…">{{ visit.internal_note }}</textarea>
+          <p class="field-help">Visible uniquement dans l'administration.</p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">{{ icon('check') }} Enregistrer</button>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Référence</h2>
+      <p class="mono reference-big">{{ visit.reference }}</p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

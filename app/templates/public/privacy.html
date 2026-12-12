@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Confidentialité — {{ site.company_name }}{% endblock %}
+{% block description %}Politique de confidentialité et traitement des données personnelles du site de {{ site.company_name }}.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span><span>Confidentialité</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">Données personnelles</p>
+    <h1>Politique de confidentialité</h1>
+    <p class="lead">Dernière mise à jour : {{ site.legal_updated }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose prose-narrow">
+    <div class="notice notice-warning">
+      <p><strong>À valider par le client.</strong> Cette politique doit être relue au regard des règles camerounaises applicables à la protection des données personnelles et des durées de conservation retenues par l'entreprise.</p>
+    </div>
+
+    <h2>Responsable du traitement</h2>
+    <p>{{ site.company_name }}, {{ site.address }} — <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+    <h2>Données collectées</h2>
+    <p>Les formulaires de demande de devis et de visite collectent uniquement les informations nécessaires au traitement de votre demande :</p>
+    <ul>
+      <li>nom complet, téléphone et éventuellement adresse e-mail ;</li>
+      <li>ville, localisation du projet ou adresse du chantier ;</li>
+      <li>description du besoin, service recherché, budget indicatif et date souhaitée ;</li>
+      <li>date et heure d'envoi de la demande, référence de suivi et statut de traitement.</li>
+    </ul>
+
+    <h2>Finalité et base du traitement</h2>
+    <p>Ces données servent à répondre à votre demande, à organiser une éventuelle visite et à assurer le suivi commercial. Le traitement repose sur votre consentement, exprimé lors de l'envoi du formulaire.</p>
+
+    <h2>Destinataires</h2>
+    <p>Les demandes sont accessibles uniquement aux personnes autorisées de {{ site.company_name }}. Elles ne sont ni vendues ni cédées à des tiers. Un prestataire d'hébergement ou de messagerie peut traiter les données pour le compte de l'entreprise, dans le cadre de ses obligations.</p>
+
+    <h2>Durée de conservation</h2>
+    <p>Les demandes sont conservées pendant la durée nécessaire au suivi commercial, puis supprimées ou anonymisées. La durée exacte (par exemple 24 mois après le dernier contact) doit être validée par le client avant la mise en production.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données, ou retirer votre consentement, en écrivant à <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Une réponse vous sera apportée dans les meilleurs délais.</p>
+
+    <h2>Cookies et stockage local</h2>
+    <p>Le site utilise un cookie de session strictement nécessaire à l'administration et un cache local pour le fonctionnement hors connexion de l'interface. Aucun cookie publicitaire ni outil de suivi marketing n'est installé par défaut.</p>
+
+    <h2>Sécurité</h2>
+    <p>Les échanges sont protégés par HTTPS en production. Les mots de passe administrateurs sont hachés, les formulaires sont validés côté serveur et l'accès aux demandes est réservé aux utilisateurs autorisés. Des sauvegardes et une procédure de restauration sont prévues.</p>
+  </div>
+</section>
+{% endblock %}

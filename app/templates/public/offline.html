@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Hors connexion — {{ site.company_name }}{% endblock %}
+{% block description %}Page hors connexion.{% endblock %}
+
+{% block content %}
+<section class="section confirmation">
+  <div class="container confirmation-inner">
+    <div class="confirmation-icon confirmation-icon-muted">{{ icon('alert') }}</div>
+    <p class="eyebrow">Hors connexion</p>
+    <h1>Vous êtes actuellement hors ligne</h1>
+    <p class="lead">Cette page n'est pas disponible sans connexion Internet. Les pages déjà consultées peuvent rester accessibles, mais l'envoi de formulaires nécessite une connexion.</p>
+    <div class="confirmation-actions">
+      <a class="btn btn-primary" href="{{ url_for('public.home') }}">Réessayer</a>
+      <a class="btn btn-secondary" href="tel:{{ site.phone }}">Appeler {{ site.phone_display }}</a>
+    </div>
+    <p class="muted">Aucune demande n'est considérée comme envoyée tant que le serveur ne l'a pas confirmée.</p>
+  </div>
+</section>
+{% endblock %}

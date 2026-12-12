@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Demander une visite — {{ site.company_name }}{% endblock %}
+{% block description %}Demandez une visite de chantier ou un rendez-vous avec {{ site.company_name }}. La date est une préférence confirmée manuellement.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span><span>Demande de visite</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">Demande de visite</p>
+    <h1>Organiser une visite</h1>
+    <p class="lead">Indiquez vos préférences de date et de lieu. L'entreprise confirme la visite ou propose un autre créneau.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container form-layout">
+    <div class="form-card">
+      <div class="notice notice-info">
+        {{ icon('calendar') }}
+        <p><strong>Ce n'est pas une réservation automatique.</strong> Votre date est une préférence. La visite est confirmée manuellement par l'entreprise.</p>
+      </div>
+      {% if errors.form %}
+      <div class="notice notice-error">{{ icon('alert') }}<p>{{ errors.form }}</p></div>
+      {% endif %}
+      {% if errors %}
+      <div class="notice notice-error" role="alert">
+        {{ icon('alert') }}<p>Certains champs doivent être corrigés avant l'envoi.</p>
+      </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('public.visit') }}" novalidate data-form>
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Site web</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <fieldset>
+          <legend>Vos coordonnées</legend>
+          <div class="form-grid">
+            <div class="field {% if errors.full_name %}is-invalid{% endif %}">
+              <label for="full_name">Nom complet <span aria-hidden="true">*</span></label>
+              <input type="text" id="full_name" name="full_name" value="{{ form.full_name or '' }}" required autocomplete="name" maxlength="120">
+              {% if errors.full_name %}<p class="field-error">{{ errors.full_name }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.phone %}is-invalid{% endif %}">
+              <label for="phone">Téléphone <span aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" value="{{ form.phone or '' }}" required autocomplete="tel" maxlength="30" placeholder="+237 6 XX XX XX XX">
+              {% if errors.phone %}<p class="field-error">{{ errors.phone }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.email %}is-invalid{% endif %}">
+              <label for="email">E-mail <small>(facultatif)</small></label>
+              <input type="email" id="email" name="email" value="{{ form.email or '' }}" autocomplete="email" maxlength="160">
+              {% if errors.email %}<p class="field-error">{{ errors.email }}</p>{% endif %}
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>La visite</legend>
+          <div class="field {% if errors.site_address %}is-invalid{% endif %}">
+            <label for="site_address">Adresse du chantier / lieu de la visite <span aria-hidden="true">*</span></label>
+            <input type="text" id="site_address" name="site_address" value="{{ form.site_address or '' }}" required maxlength="240" placeholder="Quartier, ville, repère">
+            {% if errors.site_address %}<p class="field-error">{{ errors.site_address }}</p>{% endif %}
+          </div>
+          <div class="form-grid">
+            <div class="field {% if errors.preferred_date %}is-invalid{% endif %}">
+              <label for="preferred_date">Date souhaitée <span aria-hidden="true">*</span></label>
+              <input type="date" id="preferred_date" name="preferred_date" value="{{ form.preferred_date or '' }}" required>
+              {% if errors.preferred_date %}<p class="field-error">{{ errors.preferred_date }}</p>{% endif %}
+            </div>
+            <div class="field {% if errors.time_slot %}is-invalid{% endif %}">
+              <label for="time_slot">Plage horaire <span aria-hidden="true">*</span></label>
+              <select id="time_slot" name="time_slot" required>
+                <option value="">Choisir…</option>
+                {% for slot in TIME_SLOTS %}
+                <option value="{{ slot }}" {% if form.time_slot == slot %}selected{% endif %}>{{ slot }}</option>
+                {% endfor %}
+              </select>
+              {% if errors.time_slot %}<p class="field-error">{{ errors.time_slot }}</p>{% endif %}
+            </div>
+          </div>
+          <div class="field {% if errors.purpose %}is-invalid{% endif %}">
+            <label for="purpose">Objet de la visite <span aria-hidden="true">*</span></label>
+            <textarea id="purpose" name="purpose" rows="4" required maxlength="1000" placeholder="Présentation du terrain, relevé de mesures, visite d'un chantier de référence…">{{ form.purpose or '' }}</textarea>
+            {% if errors.purpose %}<p class="field-error">{{ errors.purpose }}</p>{% endif %}
+          </div>
+        </fieldset>
+
+        <div class="field field-checkbox {% if errors.consent %}is-invalid{% endif %}">
+          <label class="checkbox">
+            <input type="checkbox" name="consent" {% if form.consent %}checked{% endif %} required>
+            <span>J'accepte que mes informations soient utilisées pour traiter ma demande. <a href="{{ url_for('public.privacy') }}">Politique de confidentialité</a>.</span>
+          </label>
+          {% if errors.consent %}<p class="field-error">{{ errors.consent }}</p>{% endif %}
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit" data-submit>Envoyer ma demande {{ icon('arrow') }}</button>
+          <p class="form-legal">La demande est enregistrée en attente de confirmation manuelle.</p>
+        </div>
+      </form>
+    </div>
+
+    <aside class="form-side">
+      <div class="card sidebar-cta">
+        <h2>Ce qui se passe ensuite</h2>
+        <ol class="steps-small">
+          <li><span>1</span><div><strong>Nous recevons</strong><p>Votre préférence de date et de lieu.</p></div></li>
+          <li><span>2</span><div><strong>Nous vérifions</strong><p>Disponibilité de l'équipe et nature de la visite.</p></div></li>
+          <li><span>3</span><div><strong>Confirmation</strong><p>Nous confirmons, refusons ou proposons un autre créneau.</p></div></li>
+        </ol>
+        <hr>
+        <a class="sidebar-contact" href="tel:{{ site.phone }}">{{ icon('phone') }}<span><small>Appeler</small>{{ site.phone_display }}</span></a>
+        <a class="sidebar-contact" href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_message|urlencode }}" target="_blank" rel="noopener">{{ icon('whatsapp') }}<span><small>WhatsApp</small>Écrire un message</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

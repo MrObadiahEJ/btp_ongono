@@ -1,0 +1,75 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Demandes de visite — Administration{% endblock %}
+{% block page_title %}Demandes de visite{% endblock %}
+
+{% block content %}
+<section class="admin-panel">
+  <form method="get" class="filter-form">
+    <div class="field">
+      <label for="q">Recherche</label>
+      <input type="search" id="q" name="q" value="{{ q }}" placeholder="Référence, nom, téléphone, adresse…">
+    </div>
+    <div class="field">
+      <label for="statut">Statut</label>
+      <select id="statut" name="statut">
+        <option value="">Tous</option>
+        {% for value, label in VISIT_STATUSES.items() %}
+        <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-primary" type="submit">{{ icon('search') }} Filtrer</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin.visits_list') }}">Réinitialiser</a>
+    </div>
+  </form>
+</section>
+
+<div class="admin-toolbar admin-toolbar-tight">
+  <p class="admin-hint"><strong>{{ total }}</strong> demande(s) — la date souhaitée doit être confirmée manuellement.</p>
+</div>
+
+<section class="admin-panel">
+  {% if visits %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr><th>Référence</th><th>Prospect</th><th>Adresse</th><th>Date souhaitée</th><th>Reçue</th><th>Statut</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for visit in visits %}
+        <tr>
+          <td><span class="mono">{{ visit.reference }}</span></td>
+          <td><strong>{{ visit.full_name }}</strong><small>{{ visit.phone }}</small></td>
+          <td>{{ visit.site_address }}</td>
+          <td>{{ visit.preferred_date|datefr }}<small>{{ visit.time_slot }}</small></td>
+          <td>{{ visit.created_at|datetimefr }}</td>
+          <td><span class="badge {{ visit.status|status_class }}">{{ VISIT_STATUSES[visit.status] }}</span></td>
+          <td class="cell-action"><a class="icon-btn" href="{{ url_for('admin.visit_detail', visit_id=visit.id) }}" aria-label="Ouvrir la demande">{{ icon('arrow') }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h2>Aucune demande trouvée</h2>
+    <p>Modifiez les filtres ou attendez de nouvelles demandes.</p>
+    <a class="btn btn-secondary" href="{{ url_for('admin.visits_list') }}">Réinitialiser</a>
+  </div>
+  {% endif %}
+</section>
+
+{% if pages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if page > 1 %}
+  <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.visits_list', page=page-1, q=q, statut=status) }}">← Précédent</a>
+  {% endif %}
+  <span>Page {{ page }} / {{ pages }}</span>
+  {% if page < pages %}
+  <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.visits_list', page=page+1, q=q, statut=status) }}">Suivant →</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

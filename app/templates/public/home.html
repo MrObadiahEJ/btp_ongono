@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}{{ site.company_name }} — {{ site.slogan }}{% endblock %}
+{% block description %}{{ site.seo_description }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Bâtiment &amp; travaux publics · Cameroun</p>
+      <h1>Construire durable,<br><span>livrer fiable.</span></h1>
+      <p class="lead">Cameroun BTP Ongono, votre partenaire BTP au Cameroun. De la fondation aux finitions, nous construisons vos projets avec rigueur, transparence et respect des délais.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('public.quote') }}">Demander un devis {{ icon('arrow') }}</a>
+        <a class="btn btn-outline-light btn-lg" href="{{ url_for('public.services') }}">Nos services</a>
+      </div>
+      <ul class="hero-points">
+        <li>{{ icon('check') }} Devis détaillé par lot</li>
+        <li>{{ icon('check') }} Suivi de chantier</li>
+        <li>{{ icon('check') }} Yaoundé et environs</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <img src="{{ url_for('static', filename='img/hero-blueprint.svg') }}" alt="Illustration technique d'un bâtiment en construction" width="640" height="520">
+      <div class="hero-card">
+        <div class="hero-card-icon">{{ icon('building') }}</div>
+        <div>
+          <span>Un projet à construire ?</span>
+          <strong>Parlons-en dès aujourd'hui.</strong>
+        </div>
+        <a href="tel:{{ site.phone }}" aria-label="Appeler {{ site.company_name }}">{{ icon('phone') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Nos domaines d'intervention">
+  <div class="container trust-grid">
+    <div class="trust-item">{{ icon('building') }}<span><strong>Gros œuvre</strong>Fondations &amp; structure</span></div>
+    <div class="trust-item">{{ icon('shield') }}<span><strong>Second œuvre</strong>Réseaux &amp; finitions</span></div>
+    <div class="trust-item">{{ icon('file') }}<span><strong>VRD</strong>Voirie &amp; assainissement</span></div>
+    <div class="trust-item">{{ icon('users') }}<span><strong>Rénovation</strong>Réhabilitation &amp; études</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Nos services</p>
+        <h2>Du gros œuvre aux finitions</h2>
+        <p class="section-intro">Un seul interlocuteur pour préparer, construire et livrer votre projet.</p>
+      </div>
+      <a class="link-arrow" href="{{ url_for('public.services') }}">Tous les services {{ icon('arrow') }}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for service in services %}
+      <a class="service-card" href="{{ url_for('public.service_detail', slug=service.slug) }}">
+        <div class="service-card-media">
+          <img src="{{ service.image }}" alt="" loading="lazy" width="360" height="220">
+          <span class="tag tag-on-media">{{ service.category }}</span>
+        </div>
+        <div class="service-card-body">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.short_description }}</p>
+          <span class="card-link">En savoir plus {{ icon('arrow') }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Réalisations</p>
+        <h2>Des projets lisibles, des preuves concrètes</h2>
+        <p class="section-intro">Présentation du portfolio. Les fiches marquées « illustration » seront remplacées par des réalisations authentiques validées par le client.</p>
+      </div>
+      <a class="link-arrow" href="{{ url_for('public.projects') }}">Voir le portfolio {{ icon('arrow') }}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for project in projects %}
+      <a class="project-card" href="{{ url_for('public.project_detail', slug=project.slug) }}">
+        <div class="project-card-media">
+          <img src="{{ project.image }}" alt="Illustration du projet {{ project.title }}" loading="lazy" width="400" height="260">
+          {% if project.is_demo %}<span class="badge badge-on-media">Illustration</span>{% endif %}
+        </div>
+        <div class="project-card-body">
+          <div class="project-meta">
+            <span class="tag">{{ project.category }}</span>
+            <span>{{ project.period or 'Période à préciser' }}</span>
+          </div>
+          <h3>{{ project.title }}</h3>
+          <p class="project-location">{{ icon('pin') }} {{ project.location or 'Localisation à préciser' }}</p>
+          <span class="card-link">Voir la fiche {{ icon('arrow') }}</span>
+        </div>
+      </a>
+      {% else %}
+      <p class="empty-state">Les réalisations seront publiées après validation des photos et autorisations par le client.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head-center">
+      <div>
+        <p class="eyebrow">Notre méthode</p>
+        <h2>Un chantier sans zones d'ombre</h2>
+        <p class="section-intro">Quatre étapes simples, du premier échange à la réception des travaux.</p>
+      </div>
+    </div>
+    <ol class="process-grid">
+      <li class="process-step">
+        <span class="process-number">01</span>
+        <h3>Écoute &amp; cadrage</h3>
+        <p>Nous clarifions votre besoin, le terrain, le budget et les contraintes réelles du projet.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-number">02</span>
+        <h3>Étude &amp; devis</h3>
+        <p>Plans, choix techniques et estimation détaillée par lot, avec les hypothèses explicites.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-number">03</span>
+        <h3>Réalisation</h3>
+        <p>Une équipe coordonnée, des points d'avancement réguliers et le respect des règles de sécurité.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-number">04</span>
+        <h3>Livraison</h3>
+        <p>Réception des travaux, reprises éventuelles et remise des éléments utiles au maître d'ouvrage.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <p class="eyebrow eyebrow-light">Parlons de votre projet</p>
+      <h2>Un devis clair, une réponse rapide.</h2>
+      <p>Décrivez votre besoin en quelques lignes. Nous revenons vers vous avec les prochaines étapes.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('public.quote') }}">Demander un devis {{ icon('arrow') }}</a>
+      <a class="btn btn-outline-light" href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_message|urlencode }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} WhatsApp</a>
+      <a class="cta-phone" href="tel:{{ site.phone }}">{{ icon('phone') }} {{ site.phone_display }}</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "name": {{ site.company_name|tojson }},
+  "description": {{ site.seo_description|tojson }},
+  "url": {{ request.url_root|tojson }},
+  "telephone": {{ site.phone|tojson }},
+  "email": {{ site.email|tojson }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ site.address|tojson }},
+    "addressLocality": "Yaoundé",
+    "addressCountry": "CM"
+  },
+  "areaServed": {{ site.intervention_areas|tojson }},
+  "sameAs": [{{ site.facebook|tojson }}{% if site.linkedin %}, {{ site.linkedin|tojson }}{% endif %}]
+}
+</script>
+{% endblock %}

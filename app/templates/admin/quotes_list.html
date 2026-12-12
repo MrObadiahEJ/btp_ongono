@@ -1,0 +1,84 @@
+{% extends "admin/base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Demandes de devis — Administration{% endblock %}
+{% block page_title %}Demandes de devis{% endblock %}
+
+{% block content %}
+<section class="admin-panel">
+  <form method="get" class="filter-form">
+    <div class="field">
+      <label for="q">Recherche</label>
+      <input type="search" id="q" name="q" value="{{ q }}" placeholder="Référence, nom, téléphone, ville…">
+    </div>
+    <div class="field">
+      <label for="statut">Statut</label>
+      <select id="statut" name="statut">
+        <option value="">Tous</option>
+        {% for value, label in QUOTE_STATUSES.items() %}
+        <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="service">Service</label>
+      <select id="service" name="service">
+        <option value="">Tous</option>
+        {% for item in services %}
+        <option value="{{ item }}" {% if service == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-primary" type="submit">{{ icon('search') }} Filtrer</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin.quotes_list') }}">Réinitialiser</a>
+    </div>
+  </form>
+</section>
+
+<div class="admin-toolbar admin-toolbar-tight">
+  <p class="admin-hint"><strong>{{ total }}</strong> demande(s) — les coordonnées sont confidentielles.</p>
+</div>
+
+<section class="admin-panel">
+  {% if quotes %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr><th>Référence</th><th>Prospect</th><th>Ville</th><th>Service</th><th>Reçue</th><th>Statut</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for quote in quotes %}
+        <tr>
+          <td><span class="mono">{{ quote.reference }}</span></td>
+          <td><strong>{{ quote.full_name }}</strong><small>{{ quote.phone }}</small></td>
+          <td>{{ quote.city }}</td>
+          <td>{{ quote.service }}</td>
+          <td>{{ quote.created_at|datetimefr }}</td>
+          <td><span class="badge {{ quote.status|status_class }}">{{ QUOTE_STATUSES[quote.status] }}</span></td>
+          <td class="cell-action"><a class="icon-btn" href="{{ url_for('admin.quote_detail', quote_id=quote.id) }}" aria-label="Ouvrir la demande">{{ icon('arrow') }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h2>Aucune demande trouvée</h2>
+    <p>Modifiez les filtres ou attendez de nouvelles demandes.</p>
+    <a class="btn btn-secondary" href="{{ url_for('admin.quotes_list') }}">Réinitialiser</a>
+  </div>
+  {% endif %}
+</section>
+
+{% if pages > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if page > 1 %}
+  <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.quotes_list', page=page-1, q=q, statut=status, service=service) }}">← Précédent</a>
+  {% endif %}
+  <span>Page {{ page }} / {{ pages }}</span>
+  {% if page < pages %}
+  <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.quotes_list', page=page+1, q=q, statut=status, service=service) }}">Suivant →</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

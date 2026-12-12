@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}{{ service.title }} — {{ site.company_name }}{% endblock %}
+{% block description %}{{ service.short_description }}{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span>
+      <a href="{{ url_for('public.services') }}">Services</a><span>/</span>
+      <span>{{ service.title }}</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">{{ service.category }}</p>
+    <h1>{{ service.title }}</h1>
+    <p class="lead">{{ service.short_description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail-layout">
+    <article class="prose">
+      <img class="detail-image" src="{{ service.image }}" alt="Illustration du service {{ service.title }}" width="720" height="440">
+      {{ service.long_description|paragraphs }}
+
+      {% if service.features %}
+      <h2>Prestations associées</h2>
+      <ul class="check-list check-list-columns">
+        {% for feature in service.features|lines %}
+        <li>{{ icon('check') }}<span>{{ feature }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="notice notice-info">
+        {{ icon('alert') }}
+        <p>Les prix ne sont affichés que lorsque le client fournit des fourchettes fiables. Chaque devis précise les prestations, les hypothèses et les exclusions.</p>
+      </div>
+    </article>
+
+    <aside class="detail-sidebar">
+      <div class="card sidebar-cta">
+        <h2>Demander un devis</h2>
+        <p>Décrivez votre besoin pour ce service. Nous revenons vers vous avec les prochaines étapes.</p>
+        <a class="btn btn-primary btn-block" href="{{ url_for('public.quote') }}">Demander un devis {{ icon('arrow') }}</a>
+        <a class="btn btn-secondary btn-block" href="{{ url_for('public.visit') }}">Demander une visite</a>
+        <hr>
+        <a class="sidebar-contact" href="tel:{{ site.phone }}">{{ icon('phone') }}<span><small>Appeler</small>{{ site.phone_display }}</span></a>
+        <a class="sidebar-contact" href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_message|urlencode }}" target="_blank" rel="noopener">{{ icon('whatsapp') }}<span><small>WhatsApp</small>Écrire un message</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if others %}
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Autres services</p><h2>Compléter votre projet</h2></div>
+      <a class="link-arrow" href="{{ url_for('public.services') }}">Tous les services {{ icon('arrow') }}</a>
+    </div>
+    <div class="grid grid-3">
+      {% for other in others[:3] %}
+      <a class="mini-service-card" href="{{ url_for('public.service_detail', slug=other.slug) }}">
+        <img src="{{ other.image }}" alt="" loading="lazy" width="120" height="90">
+        <div><span class="tag">{{ other.category }}</span><h3>{{ other.title }}</h3><span class="card-link">Voir {{ icon('arrow') }}</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
