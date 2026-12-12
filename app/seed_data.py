@@ -9,9 +9,9 @@ illustrations de démonstration (`is_demo = 1`).
 SEED_SETTINGS = {
     "company_name": "Cameroun BTP Ongono",
     "slogan": "Construire durable, livrer fiable.",
-    "phone": "+237690000000",
-    "phone_display": "+237 6 90 00 00 00",
-    "whatsapp": "237690000000",
+    "phone": "+237651642908",
+    "phone_display": "+237 6 51 64 29 08",
+    "whatsapp": "237651642908",
     "whatsapp_message": (
         "Bonjour Cameroun BTP Ongono, je souhaite obtenir des informations "
         "sur vos services."
