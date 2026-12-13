@@ -28,7 +28,13 @@
       </div>
       {% endif %}
 
-      <form method="post" action="{{ url_for('public.quote') }}" novalidate data-form>
+      {% if static_build %}
+      <div class="notice notice-info">
+        {{ icon('alert') }}
+        <p>Cette vitrine est publiée en version statique. Le bouton ci-dessous prépare votre demande dans WhatsApp pour que l'équipe la reçoive.</p>
+      </div>
+      {% endif %}
+      <form method="post" action="{{ url_for('public.quote') }}" novalidate data-form data-kind="devis" data-thanks="{{ url_for('public.quote_thanks') }}">
         <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
         <div class="hp-field" aria-hidden="true">
           <label for="website">Site web</label>
@@ -122,8 +128,8 @@
         </div>
 
         <div class="form-actions">
-          <button class="btn btn-primary btn-lg" type="submit" data-submit>Envoyer ma demande {{ icon('arrow') }}</button>
-          <p class="form-legal">La demande n'est considérée comme envoyée qu'après confirmation du serveur.</p>
+          <button class="btn btn-primary btn-lg" type="submit" data-submit>{% if static_build %}Envoyer via WhatsApp{% else %}Envoyer ma demande{% endif %} {{ icon('arrow') }}</button>
+          <p class="form-legal">{% if static_build %}Votre message s'ouvrira dans WhatsApp : envoyez-le pour transmettre la demande.{% else %}La demande n'est considérée comme envoyée qu'après confirmation du serveur.{% endif %}</p>
         </div>
       </form>
     </div>

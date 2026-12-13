@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "partials.html" import icon %}
+{% block title %}Espace administration — {{ site.company_name }}{% endblock %}
+{% block description %}Accès à l'espace d'administration de {{ site.company_name }}.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="{{ url_for('public.home') }}">Accueil</a><span>/</span><span>Administration</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">Espace réservé</p>
+    <h1>Administration du site</h1>
+    <p class="lead">Le suivi des demandes de devis et de visite se fait sur le serveur de l'entreprise.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container confirmation-inner">
+    <div class="confirmation-icon confirmation-icon-muted">{{ icon('shield') }}</div>
+    <p class="eyebrow">Version de démonstration</p>
+    <h2>Cette vitrine est publiée en version statique</h2>
+    <p class="lead">L'espace d'administration (connexion, suivi des demandes, gestion des services et des réalisations) nécessite l'application serveur. Il n'est donc pas accessible depuis cette prévisualisation GitHub Pages.</p>
+    <div class="notice notice-info">
+      {{ icon('phone') }}
+      <p>Pour toute demande commerciale, utilisez le formulaire de devis, le téléphone ou WhatsApp : les informations seront transmises à l'équipe.</p>
+    </div>
+    <div class="confirmation-actions">
+      <a class="btn btn-primary" href="{{ url_for('public.quote') }}">Demander un devis</a>
+      <a class="btn btn-secondary" href="{{ url_for('public.contact') }}">Nous contacter</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

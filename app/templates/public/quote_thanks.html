@@ -7,9 +7,16 @@
 <section class="section confirmation">
   <div class="container confirmation-inner">
     <div class="confirmation-icon">{{ icon('check') }}</div>
+    {% if static_build %}
+    <p class="eyebrow">Message préparé</p>
+    <h1>Merci pour votre demande !</h1>
+    <p class="lead">Votre message s'est ouvert dans WhatsApp. <strong>Envoyez-le</strong> pour que l'équipe de Cameroun BTP Ongono le reçoive et vous réponde dans les meilleurs délais.</p>
+    <p class="muted">Si la fenêtre WhatsApp ne s'est pas ouverte, <a href="https://wa.me/{{ site.whatsapp }}?text={{ 'Bonjour Cameroun BTP Ongono, je souhaite un devis.'|urlencode }}" target="_blank" rel="noopener">cliquez ici pour nous écrire</a>.</p>
+    {% else %}
     <p class="eyebrow">Demande reçue</p>
     <h1>Merci pour votre demande !</h1>
     <p class="lead">Votre projet a bien été transmis à Cameroun BTP Ongono. Notre équipe vous contactera dans les meilleurs délais.</p>
+    {% endif %}
     {% if reference %}
     <p class="reference">Référence de votre demande : <strong>{{ reference }}</strong></p>
     <p class="muted">Conservez cette référence pour faciliter le suivi de votre échange.</p>

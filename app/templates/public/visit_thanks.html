@@ -7,9 +7,16 @@
 <section class="section confirmation">
   <div class="container confirmation-inner">
     <div class="confirmation-icon">{{ icon('check') }}</div>
+    {% if static_build %}
+    <p class="eyebrow">Message préparé</p>
+    <h1>Votre demande de visite est prête</h1>
+    <p class="lead">Votre message s'est ouvert dans WhatsApp. <strong>Envoyez-le</strong> pour transmettre votre préférence de date et de lieu. La visite n'est pas encore confirmée : notre équipe vous recontacte pour valider le créneau.</p>
+    <p class="muted">Si la fenêtre WhatsApp ne s'est pas ouverte, <a href="https://wa.me/{{ site.whatsapp }}?text={{ 'Bonjour Cameroun BTP Ongono, je souhaite une visite.'|urlencode }}" target="_blank" rel="noopener">cliquez ici pour nous écrire</a>.</p>
+    {% else %}
     <p class="eyebrow">Demande reçue</p>
     <h1>Votre demande de visite est enregistrée</h1>
     <p class="lead">Nous avons bien reçu votre préférence de date et de lieu. <strong>La visite n'est pas encore confirmée</strong> : notre équipe vous recontacte pour valider le créneau ou en proposer un autre.</p>
+    {% endif %}
     {% if reference %}
     <p class="reference">Référence de votre demande : <strong>{{ reference }}</strong></p>
     {% endif %}

@@ -5,67 +5,67 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/a-propos</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/a-propos/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/services</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/services/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/realisations</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/realisations/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/contact</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/contact/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/devis</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/devis/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/visite</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/visite/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/mentions-legales</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/mentions-legales/</loc>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/confidentialite</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/confidentialite/</loc>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/service-gros-oeuvre</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/services/gros-oeuvre/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/service-second-oeuvre</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/services/second-oeuvre/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/service-travaux-publics-vrd</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/services/travaux-publics-vrd/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/service-renovation-finitions</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/services/renovation-finitions/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/service-etudes-plans-devis</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/services/etudes-plans-devis/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/realisation-exemple-rehabilitation-local</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/realisations/exemple-rehabilitation-local/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/realisation-exemple-voirie-assainissement</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/realisations/exemple-voirie-assainissement/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mrobadiahej.github.io/btp_ongono/realisation-exemple-immeuble-residentiel</loc>
+    <loc>https://mrobadiahej.github.io/btp_ongono/realisations/exemple-immeuble-residentiel/</loc>
     <priority>0.6</priority>
   </url>
 </urlset>

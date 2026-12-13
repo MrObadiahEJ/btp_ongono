@@ -161,7 +161,7 @@
   "@type": "GeneralContractor",
   "name": {{ site.company_name|tojson }},
   "description": {{ site.seo_description|tojson }},
-  "url": {{ request.url_root|tojson }},
+  "url": {{ (site.site_url or request.url_root)|tojson }},
   "telephone": {{ site.phone|tojson }},
   "email": {{ site.email|tojson }},
   "address": {
@@ -171,7 +171,7 @@
     "addressCountry": "CM"
   },
   "areaServed": {{ site.intervention_areas|tojson }},
-  "sameAs": [{{ site.facebook|tojson }}{% if site.linkedin %}, {{ site.linkedin|tojson }}{% endif %}]
+  "sameAs": [{% if site.facebook %}{{ site.facebook|tojson }}{% endif %}{% if site.facebook and site.linkedin %}, {% endif %}{% if site.linkedin %}{{ site.linkedin|tojson }}{% endif %}]
 }
 </script>
 {% endblock %}

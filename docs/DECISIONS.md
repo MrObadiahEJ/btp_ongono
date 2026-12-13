@@ -196,6 +196,39 @@ production.
 - responsable du traitement des demandes et durée de conservation ;
 - mentions légales et politique de confidentialité validées.
 
+## ADR-011 — Vitrine statique publiée sur GitHub Pages
+
+**Décision.** Le dossier `docs/` est généré par `build.py` à partir des mêmes
+templates Flask. Les pages sont écrites dans une arborescence qui reprend les
+routes publiques (`a-propos/index.html`, `services/<slug>/index.html`,
+`realisations/<slug>/index.html`, etc.) et toutes les URL internes sont
+préfixées avec l'URL publique du site
+(`https://mrobadiahej.github.io/btp_ongono/`).
+
+**Pourquoi.**
+
+- GitHub Pages sert le projet dans un sous-dossier, pas à la racine du domaine :
+  un lien `/services` pointerait vers `https://mrobadiahej.github.io/services`.
+- Les URL lisibles prévues par l'ADR-009 sont conservées en ligne.
+- Le CSS, le JavaScript, les icônes, le manifeste PWA et le service worker
+  restent servis depuis le sous-dossier.
+- Aucun serveur ni pipeline Node n'est nécessaire pour la vitrine.
+
+**Conséquences et limites.**
+
+- La vitrine statique ne peut pas exécuter l'administration, les formulaires
+  POST ni les notifications serveur. Les demandes de devis et de visite sont
+  préparées dans WhatsApp depuis le navigateur ; l'application Flask reste la
+  référence pour l'envoi et le suivi réels.
+- Le service worker et le manifeste déduisent leur portée du sous-dossier afin
+  de fonctionner aussi bien à la racine qu'en sous-chemin.
+- Après une modification du CSS ou du JavaScript, incrémenter `VERSION` dans
+  `app/static/js/sw.js`, puis relancer :
+
+  ```bash
+  python build.py --base-url "https://mrobadiahej.github.io/btp_ongono"
+  ```
+
 ## Hors périmètre assumé
 
 - Comptes clients publics et espace client.

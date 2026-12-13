@@ -6,24 +6,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site.company_name }} — {{ site.slogan }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.seo_description }}{% endblock %}">
-  <link rel="canonical" href="{{ request.url }}">
+  {% if canonical_override is defined and canonical_override %}
+  {% set canonical_url = canonical_override %}
+  {% set og_image_url = (site.site_url.rstrip('/') ~ url_for('static', filename='img/og-cover.png')) if site.site_url else url_for('static', filename='img/og-cover.png', _external=True) %}
+  {% elif site.site_url %}
+  {% set canonical_path = request.path if request.path == '/' or not static_build else (request.path ~ '/' if not request.path.endswith('/') else request.path) %}
+  {% set canonical_url = site.site_url.rstrip('/') ~ canonical_path %}
+  {% set og_image_url = site.site_url.rstrip('/') ~ url_for('static', filename='img/og-cover.png') %}
+  {% else %}
+  {% set canonical_url = request.url %}
+  {% set og_image_url = url_for('static', filename='img/og-cover.png', _external=True) %}
+  {% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
   <meta name="theme-color" content="#0b2545">
   <meta name="robots" content="index, follow">
+  <meta name="site-base" content="{% if site.site_url %}{{ site.site_url }}{% else %}{{ url_for('public.home') }}{% endif %}">
   <meta property="og:site_name" content="{{ site.company_name }}">
   <meta property="og:locale" content="fr_CM">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
   <meta property="og:description" content="{% block og_description %}{{ self.description() }}{% endblock %}">
-  <meta property="og:url" content="{{ request.url }}">
-  <meta property="og:image" content="{{ url_for('static', filename='img/og-cover.png', _external=True) }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image_url }}">
   <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
   <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   {% block head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{% block body_class %}{% endblock %}" data-static="{{ 'true' if static_build else 'false' }}" data-whatsapp="{{ site.whatsapp }}" data-phone="{{ site.phone }}">
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
 
   {% if show_demo_banner %}

@@ -1,0 +1,39 @@
+name: Validate static build
+
+# La publication réelle est faite par GitHub Pages à partir de la branche
+# master / dossier docs (Pages « legacy »). Ce workflow vérifie simplement que
+# le générateur fonctionne et que docs/ est bien à jour après une modification
+# des templates, du CSS ou du JavaScript.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install -r requirements.txt
+
+      - name: Build static site
+        run: |
+          . .venv/bin/activate
+          python build.py

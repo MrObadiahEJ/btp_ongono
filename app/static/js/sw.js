@@ -1,21 +1,29 @@
 /* Service worker — Cameroun BTP Ongono
    Stratégies : pages en réseau d'abord, ressources statiques en cache.
-   Aucune soumission de formulaire hors ligne n'est simulée. */
-const VERSION = "btp-ongono-v5";
+   Aucune soumission de formulaire hors ligne n'est simulée.
+
+   Le worker est publié à la racine du site (/sw.js en Flask, /sw.js dans le
+   sous-dossier GitHub Pages). Toutes les URL sont donc calculées à partir de
+   sa portée réelle pour fonctionner aussi bien à la racine qu'à un sous-chemin.
+*/
+const VERSION = "btp-ongono-v6";
 const STATIC_CACHE = "static-" + VERSION;
 const MEDIA_CACHE = "media-" + VERSION;
 const PAGE_CACHE = "pages-" + VERSION;
-const OFFLINE_URL = "/hors-ligne";
+
+const SCOPE = self.registration.scope; // ex. https://exemple.tld/btp_ongono/
+const OFFLINE_URL = new URL("hors-ligne/", SCOPE).href;
+const BASE_PATH = new URL(SCOPE).pathname;
 
 const PRECACHE = [
-  "/static/css/style.css",
-  "/static/js/app.js",
-  "/static/manifest.webmanifest",
-  "/static/icons/favicon.svg",
-  "/static/icons/icon-192.png",
-  "/static/icons/icon-512.png",
-  "/static/img/hero-blueprint.svg",
-  "/hors-ligne",
+  new URL("static/css/style.css", SCOPE).href,
+  new URL("static/js/app.js", SCOPE).href,
+  new URL("static/manifest.webmanifest", SCOPE).href,
+  new URL("static/icons/favicon.svg", SCOPE).href,
+  new URL("static/icons/icon-192.png", SCOPE).href,
+  new URL("static/icons/icon-512.png", SCOPE).href,
+  new URL("static/img/hero-blueprint.svg", SCOPE).href,
+  OFFLINE_URL,
 ];
 
 self.addEventListener("install", (event) => {
@@ -48,8 +56,11 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/admin") || url.pathname === "/sante") return;
-  if (url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml") return;
+  if (!url.pathname.startsWith(BASE_PATH)) return;
+
+  const relativePath = url.pathname.slice(BASE_PATH.length);
+  if (relativePath.startsWith("admin") || relativePath === "sante") return;
+  if (relativePath === "robots.txt" || relativePath === "sitemap.xml") return;
 
   // Pages : réseau d'abord, cache de secours, puis page hors ligne.
   if (request.mode === "navigate") {
@@ -70,8 +81,8 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Images et ressources statiques : cache d'abord, mise à jour en arrière-plan.
-  if (url.pathname.startsWith("/static/") || url.pathname.startsWith("/media/")) {
-    const cacheName = url.pathname.startsWith("/media/") ? MEDIA_CACHE : STATIC_CACHE;
+  if (relativePath.startsWith("static/") || relativePath.startsWith("media/")) {
+    const cacheName = relativePath.startsWith("media/") ? MEDIA_CACHE : STATIC_CACHE;
     event.respondWith(
       caches.open(cacheName).then((cache) =>
         cache.match(request).then((cached) => {
