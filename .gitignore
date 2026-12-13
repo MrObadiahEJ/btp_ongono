@@ -18,3 +18,6 @@ instance/
 .DS_Store
 *.log
 docs/book/
+
+# Chiffrage interne (ne pas publier sur le dépôt public)
+BUDGET_DEPLOIEMENT.md

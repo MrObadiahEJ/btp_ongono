@@ -1,0 +1,18 @@
+# Reverse proxy HTTPS pour Cameroun BTP Ongono.
+# Remplacer l'e-mail si besoin, puis : sudo systemctl reload caddy
+{
+	email contact@btp-ongono.com
+}
+
+btp-ongono.com {
+	encode zstd gzip
+
+	# Les en-têtes de sécurité sont déjà envoyés par Flask.
+	header -Server
+
+	reverse_proxy 127.0.0.1:8000
+}
+
+www.btp-ongono.com {
+	redir https://btp-ongono.com{uri} permanent
+}

@@ -197,6 +197,11 @@ SQLite convient à un trafic modéré avec peu d'écritures. Pour plusieurs
 administrateurs simultanés ou un trafic important, prévoir une migration vers
 PostgreSQL.
 
+Un guide de déploiement complet (VPS Ubuntu, Caddy, Gunicorn, systemd,
+sauvegardes, mises à jour) est fourni dans
+[`deploy/DEPLOIEMENT.md`](deploy/DEPLOIEMENT.md). Les dépendances de production
+s'installent avec `pip install -r requirements-prod.txt`.
+
 ## Documentation
 
 - [`docs/PROJECT_BOOK.md`](docs/PROJECT_BOOK.md) — book de projet et cahier des charges.

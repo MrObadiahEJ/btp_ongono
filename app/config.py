@@ -38,6 +38,9 @@ class Config:
     SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
     SHOW_DEMO_BANNER = _env_bool("SHOW_DEMO_BANNER", True)
 
+    # Reverse proxy (Caddy/Nginx) : fait confiance aux en-têtes X-Forwarded-*
+    TRUST_PROXY = _env_bool("TRUST_PROXY", False)
+
     # Compte administrateur initial
     SEED_ADMIN_EMAIL = os.environ.get("SEED_ADMIN_EMAIL", "admin@btp-ongono.cm")
     SEED_ADMIN_NAME = os.environ.get("SEED_ADMIN_NAME", "Administrateur")

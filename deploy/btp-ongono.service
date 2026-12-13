@@ -1,0 +1,31 @@
+[Unit]
+Description=Cameroun BTP Ongono (Gunicorn)
+Documentation=file:///srv/btp_ongono/deploy/DEPLOIEMENT.md
+After=network.target
+
+[Service]
+Type=simple
+User=btp
+Group=btp
+WorkingDirectory=/srv/btp_ongono
+EnvironmentFile=/srv/btp_ongono/.env
+ExecStart=/srv/btp_ongono/.venv/bin/gunicorn \
+    --workers 1 \
+    --threads 4 \
+    --timeout 30 \
+    --bind 127.0.0.1:8000 \
+    --forwarded-allow-ips 127.0.0.1 \
+    --access-logfile - \
+    --error-logfile - \
+    "app:create_app()"
+Restart=always
+RestartSec=5
+UMask=007
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/btp_ongono/instance
+
+[Install]
+WantedBy=multi-user.target
