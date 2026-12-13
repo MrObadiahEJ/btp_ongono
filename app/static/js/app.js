@@ -158,36 +158,52 @@
 
   // --- Révélation au défilement --------------------------------------------
   (function initReveal() {
+    var root = document.documentElement;
     var items = Array.prototype.slice.call(
       document.querySelectorAll(".reveal, .workflow-section")
     );
     if (!items.length) return;
 
+    var revealAll = function () {
+      items.forEach(function (item) {
+        item.classList.add("is-visible");
+      });
+    };
+
     var reduceMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
-      items.forEach(function (item) {
-        item.classList.add("is-visible");
-      });
+      revealAll();
       return;
     }
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
+    // La classe n'est ajoutée qu'une fois l'observateur prêt : si un ancien
+    // script ou une erreur empêche cette étape, le contenu reste lisible.
+    root.classList.add("reveal-ready");
 
-    items.forEach(function (item) {
-      observer.observe(item);
-    });
+    try {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+
+      items.forEach(function (item) {
+        observer.observe(item);
+      });
+
+      // Filet de sécurité : ne jamais laisser un bloc invisible.
+      window.setTimeout(revealAll, 4000);
+    } catch (error) {
+      revealAll();
+    }
   })();
 
   // --- Filtres côté client pour la version statique ------------------------

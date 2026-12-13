@@ -26,7 +26,8 @@
   <link rel="manifest" href="https://mrobadiahej.github.io/btp_ongono/static/manifest.webmanifest">
   <link rel="icon" href="https://mrobadiahej.github.io/btp_ongono/static/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="https://mrobadiahej.github.io/btp_ongono/static/icons/icon-192.png">
-  <link rel="stylesheet" href="https://mrobadiahej.github.io/btp_ongono/static/css/style.css">
+
+  <link rel="stylesheet" href="https://mrobadiahej.github.io/btp_ongono/static/css/style.css?v=7">
 
 </head>
 <body class="" data-static="true" data-whatsapp="237651642908" data-phone="+237651642908">
@@ -154,7 +155,56 @@
     </div>
   </footer>
 
-  <script src="https://mrobadiahej.github.io/btp_ongono/static/js/app.js" defer></script>
+  <script src="https://mrobadiahej.github.io/btp_ongono/static/js/app.js?v=7" defer></script>
+
+
+<script>
+/* Anciennes URL plates (/a-propos.html, /service-*.html, …) encore présentes
+   dans des pages en cache, des favoris ou des liens externes : on redirige
+   vers les nouvelles routes au lieu d'afficher une page introuvable. */
+(function () {
+  var base = "https://mrobadiahej.github.io/btp_ongono/";
+  if (base.charAt(base.length - 1) !== "/") base += "/";
+
+  var fixed = {
+    "about.html": "a-propos/",
+    "a-propos.html": "a-propos/",
+    "home.html": "",
+    "services.html": "services/",
+    "realisations.html": "realisations/",
+    "projects.html": "realisations/",
+    "contact.html": "contact/",
+    "devis.html": "devis/",
+    "quote.html": "devis/",
+    "quote_thanks.html": "devis/merci/",
+    "visite.html": "visite/",
+    "visit.html": "visite/",
+    "visit_thanks.html": "visite/merci/",
+    "mentions-legales.html": "mentions-legales/",
+    "legal.html": "mentions-legales/",
+    "confidentialite.html": "confidentialite/",
+    "privacy.html": "confidentialite/",
+    "offline.html": "hors-ligne/",
+    "error.html": "",
+    "404.html": ""
+  };
+
+  var name = window.location.pathname.split("/").pop();
+  if (!name) return;
+
+  var target = fixed[name];
+  if (target === undefined) {
+    var legacy = name.match(/^(?:service|realisation)-(.+)\.html$/);
+    if (legacy) {
+      target = (name.indexOf("service-") === 0 ? "services/" : "realisations/") + legacy[1] + "/";
+    }
+  }
+  if (target !== undefined) {
+    window.location.replace(base + target + window.location.search + window.location.hash);
+  }
+})();
+</script>
+
 
 </body>
 </html>

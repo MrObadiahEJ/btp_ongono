@@ -6,7 +6,7 @@
    sous-dossier GitHub Pages). Toutes les URL sont donc calculées à partir de
    sa portée réelle pour fonctionner aussi bien à la racine qu'à un sous-chemin.
 */
-const VERSION = "btp-ongono-v6";
+const VERSION = "btp-ongono-v7";
 const STATIC_CACHE = "static-" + VERSION;
 const MEDIA_CACHE = "media-" + VERSION;
 const PAGE_CACHE = "pages-" + VERSION;

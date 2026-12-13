@@ -222,8 +222,18 @@ préfixées avec l'URL publique du site
   référence pour l'envoi et le suivi réels.
 - Le service worker et le manifeste déduisent leur portée du sous-dossier afin
   de fonctionner aussi bien à la racine qu'en sous-chemin.
+- Les fichiers CSS et JavaScript sont appelés avec un paramètre de version
+  (`?v=7`) : les visiteurs qui ont déjà chargé le site ne restent pas bloqués
+  sur une ancienne feuille de style ou un ancien script mis en cache.
+- Les animations de révélation ne masquent le contenu que lorsque la classe
+  `reveal-ready` est posée par le JavaScript : si un ancien script est encore
+  en cache, le texte reste lisible.
+- Les anciennes URL plates encore présentes dans des favoris ou des pages en
+  cache (`/a-propos.html`, `/service-gros-oeuvre.html`, …) sont redirigées vers
+  les nouvelles routes par la page `404.html`.
 - Après une modification du CSS ou du JavaScript, incrémenter `VERSION` dans
-  `app/static/js/sw.js`, puis relancer :
+  `app/static/js/sw.js` et le paramètre `?v=` dans `app/templates/base.html`,
+  puis relancer :
 
   ```bash
   python build.py --base-url "https://mrobadiahej.github.io/btp_ongono"
